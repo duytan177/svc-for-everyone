@@ -115,8 +115,8 @@ recommend_mcp() {
 
 # ---- pick skills relevant to the detected stack ------------------------------
 recommend_skills() {
-  # Core skills always apply (the 11-step workflow)
-  SKILLS="discovery-brainstorm clarify-requirements impact-analysis architecture-decision write-spec plan-implementation task-breakdown analyze-consistency git-worktree-flow tdd-workflow code-review semantic-commit code-traceability knowledge-update"
+  # Core gate skills always apply (Superpowers loop + Vide-Coder gates)
+  SKILLS="superpowers-gates clarify-requirements impact-analysis architecture-decision write-spec task-breakdown analyze-consistency semantic-commit code-traceability knowledge-update"
   [ "$FE" = 1 ] && SKILLS="$SKILLS ui-ux-promax"
 }
 
@@ -174,7 +174,7 @@ write_setup_doc() {
     echo "## Next steps"
     echo "1. Fill in \`docs/specs/$name/CONSTITUTION.md\` (copy from docs/CONSTITUTION.md) with this project's real constraints."
     echo "2. Brownfield: \`bash .agent/scripts/onboard-existing.sh workspace/$name\` to index + baseline."
-    echo "3. Start the workflow from \`/discovery\` for the first change request."
+    echo "3. Describe the first change request — Superpowers \`brainstorming\` starts the loop (gates: \`superpowers-gates\`)."
   } > "$f"
   info "wrote docs/specs/$name/SETUP.md"
 }

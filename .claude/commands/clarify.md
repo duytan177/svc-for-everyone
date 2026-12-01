@@ -10,4 +10,4 @@ Run **/clarify** for: $ARGUMENTS following the skill `.claude/skills/clarify-req
 3. Record answers + assumptions in `docs/discovery/<feature>-clarifications.md`.
 4. New invariant constraints → update `docs/CONSTITUTION.md`.
 
-Position: after `/discovery`, before `/spec`. Exit when there are no blocker questions left.
+Position: gate G1, inside Superpowers `brainstorming`, before the design is approved and before `/spec`. Exit when there are no blocker questions left.

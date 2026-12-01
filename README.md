@@ -3,7 +3,7 @@
 **Vide-Coder is NOT an app.** It is a reusable **workflow base / overlay** you drop into **any repo** to force
 every supported AI Agent — **Claude Code · Cursor · Antigravity** — to follow **one unified workflow**:
 
-> `requirement → discovery → spec → design → implement → review → test → release`
+> **the [Superpowers](https://github.com/obra/superpowers) loop** (brainstorm → plan → TDD → review → finish) **+ Vide-Coder enterprise gates** (spec, ADR, Jira, traceability, security, knowledge)
 
 Skills/plugins reuse **well-known, off-the-shelf tools** (Superpowers, Graphify, GitNexus, Context7, Semgrep…) —
 the base **orchestrates**, it does **not** rebuild them. The target project's source lives in `workspace/` and is never touched.
@@ -25,7 +25,8 @@ bash .agent/scripts/workspace-setup.sh <repo-url> <name>     # existing/customiz
 #   └─ new project instead:  mkdir -p workspace/<name>       # then init your source there
 
 # 3) Fill the project constitution, then run the workflow
-#    edit docs/CONSTITUTION.md  →  /discovery → /clarify → … → /knowledge-update
+#    install Superpowers (/plugin install superpowers@claude-plugins-official), edit docs/CONSTITUTION.md,
+#    then just describe the task — Superpowers brainstorming starts the loop, gates G1–G9 attach to it
 
 # Check the base is healthy any time:
 bash .agent/scripts/self-test.sh
@@ -48,7 +49,7 @@ mkdir -p workspace/<name>                          # create the source here (npm
 #   docs/basic-design/          ← .xlsx basic-design from PO/BA
 # Fill docs/CONSTITUTION.md (tech stack, invariant constraints, quality thresholds)
 ```
-→ Then run the workflow from **Step 1**: `/discovery`.
+→ Then describe the work — Superpowers `brainstorming` starts the loop (gate G1 reads these inputs).
 
 ### Mode B — EXISTING / CUSTOMIZE project (brownfield)
 
@@ -67,7 +68,7 @@ bash .agent/scripts/graphify-setup.sh
 # Onboarding: generate a current-state baseline for Impact Analysis:
 bash .agent/scripts/onboard-existing.sh workspace/<name>
 ```
-→ Each change (bug/feature) enters at **Step 1** `/discovery` as a *change request* → Impact Analysis on the code graph → continue.
+→ Each change (bug/feature) enters the loop at Superpowers `brainstorming` as a *change request* → G2 Impact Analysis on the code graph → continue.
 
 > 🧭 **Customize projects get a read-only OLD-code snapshot** in `reference/<name>/` (auto-created for git repos with history).
 > Trace before changing: `diff -ru reference/<name>/<path> workspace/<name>/<path>`. Refresh: `reference-snapshot.sh <name> --force`.
@@ -82,7 +83,7 @@ bash .agent/scripts/onboard-existing.sh workspace/<name>
 │   └── skills/<skill>/SKILL.md   #   ★ canonical skills (mirrored to .agents/skills/ for Antigravity)
 ├── .cursor/                      # Cursor: rules/ + commands/ + mcp.json
 ├── .agent/                       # ★ WORKFLOW LAYER (core of the base)
-│   ├── rules/                    #   00-ai-workflow (11 steps) — SINGLE SOURCE OF TRUTH — + code-style/git/qa
+│   ├── rules/                    #   00-ai-workflow (Superpowers loop + gates) — SINGLE SOURCE OF TRUTH — + code-style/git/qa
 │   ├── agents/                   #   subagent personas (architect, planner, security-reviewer, e2e-runner, …)
 │   ├── mcp/servers.json          #   ★ ONE MCP source of truth → setup-mcp.sh syncs all agents
 │   ├── plugins/                  #   declares external plugins (Superpowers, Graphify, GitNexus, Semgrep…)
@@ -103,28 +104,26 @@ bash .agent/scripts/onboard-existing.sh workspace/<name>
 
 ---
 
-## 🔄 THE WORKFLOW (11 steps + gates)
+## 🔄 THE WORKFLOW (Superpowers loop + gates)
 
-Single source of truth: [`.agent/rules/00-ai-workflow.md`](.agent/rules/00-ai-workflow.md). Each step maps to a slash command.
+Single source of truth: [`.agent/rules/00-ai-workflow.md`](.agent/rules/00-ai-workflow.md) · decision: [ADR-001](docs/adr/2026-12-01-superpowers-as-workflow-base.md).
+**Superpowers is the process** for every prompt; Vide-Coder attaches gates (skill `superpowers-gates`).
 
-| Step | Command | Who | Output |
+| Superpowers step | Vide-Coder gate | Command | Output |
 | :-- | :-- | :-- | :-- |
-| 0. Onboarding (brownfield) | `onboard-existing.sh` | Vide-Coder | `docs/specs/_baseline/` |
-| 1. Discovery | `/discovery` | Superpowers `brainstorming` | `docs/discovery/` |
-| 1.5 Clarify | `/clarify` | Vide-Coder | clarifications + constitution |
-| 2. Impact Analysis | `/impact` | Graphify / GitNexus | blast radius |
-| 3. Architecture | `/architecture` | Vide-Coder | `docs/adr/` (ADR/RFC) |
-| 4. Specification | `/spec` | Vide-Coder (+ Context7) | `docs/specs/` |
-| 5. Planning | `/plan` | Superpowers `writing-plans` | `plans/` |
-| 6. Task Breakdown | `/breakdown` | Vide-Coder | `tasks/backlog/` + traceability |
-| **6.5 Analyze (GATE)** | `/analyze` | Vide-Coder | STOP on any 🔴 blocker |
-| 7. Implementation | `/implement` | Superpowers worktree/subagent | code in `workspace/<name>/` |
-| 8. Self Validation | `/validate` | Superpowers TDD | lint + typecheck + E2E |
-| 9. AI Review | `/ai-review` | Superpowers + Semgrep + CodeRabbit | findings |
-| 10. Human Review | — | CODEOWNERS + PR template | approval |
-| 11. Knowledge Update | `/knowledge-update` | Vide-Coder | memory + graph + changelog |
+| *(brownfield, once)* | G0 Onboarding | `onboard-existing.sh` | `docs/specs/_baseline/` |
+| `brainstorming` | G1 Discovery + Clarify | `/clarify` | `docs/discovery/` |
+| `brainstorming` | G2 Impact Analysis | `/impact` | blast radius |
+| `brainstorming` | G3 Architecture (if needed) | `/architecture` | `docs/adr/` |
+| after design approval | G4 Specification | `/spec` | `docs/specs/` |
+| `using-git-worktrees` → `writing-plans` | G5 Task Breakdown | `/breakdown` | `plans/` + `tasks/backlog/` |
+| before execution | **G6 Analyze (GATE)** | `/analyze` | STOP on any 🔴 blocker |
+| `subagent-driven-development` / `executing-plans` + TDD | traceability, FE | `/fe`, `/ui` | code in `workspace/<name>/` |
+| `verification-before-completion` | G7 measured coverage ≥80% | — | lint + typecheck + E2E |
+| `requesting-code-review` | G8 Security | `/ai-review` | Semgrep 0 High/Critical |
+| `finishing-a-development-branch` | G9 Commit + Knowledge | `/commit`, `/knowledge-update` | PR + memory + changelog |
 
-Commit any time with `/commit` (Conventional Commits + SemVer). **Never skip** Discovery, Impact Analysis, or Self-Validation.
+**Never skip** G1 Discovery, G2 Impact Analysis, or G7 Self-Validation.
 
 ---
 
@@ -157,7 +156,7 @@ The workflow is written **once** in `.agent/rules/`; each agent reads it through
 | Enable git hooks | `setup-hooks.sh` · Verify plugins: `verify-plugins.sh` · Self-test: `self-test.sh` |
 
 **External plugins** (install via `install-all-plugins.sh`): Graphify (`pip install graphifyy`), GitNexus (`npx gitnexus`),
-Semgrep (`pip install semgrep`), Superpowers (install per agent — see [`.agent/plugins/superpowers.md`](.agent/plugins/superpowers.md)).
+Semgrep (`pip install semgrep`), Superpowers (**required**, install per agent — see [`.agent/plugins/superpowers.md`](.agent/plugins/superpowers.md)).
 
 ---
 

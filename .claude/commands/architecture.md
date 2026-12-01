@@ -1,9 +1,9 @@
 ---
-description: Step 3 — Architecture (ADR / RFC / Decisions)
+description: Gate G3 — Architecture decision (ADR / RFC) inside Superpowers brainstorming
 argument-hint: [architecture decision topic]
 ---
 
-Perform **Step 3 — ARCHITECTURE** for: $ARGUMENTS
+Run **gate G3 — ARCHITECTURE** for: $ARGUMENTS (only when the brainstormed design changes the architecture)
 
 1. Dispatch persona `architect` — Claude Code: Task/Agent tool subagent_type `architect` (`.claude/agents/architect.md`); Cursor/Antigravity: read `.agent/agents/architect.md` and role-play it.
 2. Evaluate SOLID / Clean Architecture per `.agent/rules/02-architecture-principles.md`.

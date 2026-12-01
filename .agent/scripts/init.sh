@@ -31,7 +31,7 @@ else
   echo "  → NEW project (greenfield). Next steps:"
   echo "      1) Create source in workspace/<project-name>/"
   echo "      2) Drop requirements into docs/client-requirements/ + fill in docs/CONSTITUTION.md"
-  echo "      3) Run the workflow starting from /discovery"
+  echo "      3) Install Superpowers, then describe the task — brainstorming starts the loop"
 fi
 
 echo ""
