@@ -57,11 +57,11 @@ if [ ! -f "$BASELINE_FILE" ]; then
     echo "## Follow-up work for the AI Agent"
     echo "- [ ] Summarize the architecture & main modules into docs/specs/_baseline/."
     echo "- [ ] Record implicit ADRs (existing architecture decisions) into docs/adr/."
-    echo "- [ ] Identify the entry point for the first change request → run /discovery."
+    echo "- [ ] Identify the entry point for the first change request → describe it to the agent (Superpowers brainstorming + gate G1)."
   } > "$BASELINE_FILE"
   echo "📄 Baseline created: $BASELINE_FILE"
 else
   echo "📄 Baseline already exists: $BASELINE_FILE (left unchanged)."
 fi
 
-echo "✅ Onboarding done. Next: run the workflow from Step 1 (/discovery) for the first change request."
+echo "✅ Onboarding done. Next: describe the first change request — Superpowers brainstorming starts the loop."

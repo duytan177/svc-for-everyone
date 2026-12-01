@@ -1,9 +1,9 @@
 ---
-description: Step 2 — Impact Analysis (blast radius, dependency graph)
+description: Gate G2 — Impact Analysis (blast radius) inside Superpowers brainstorming
 argument-hint: [affected module/feature]
 ---
 
-Perform **Step 2 — IMPACT ANALYSIS** for: $ARGUMENTS
+Run **gate G2 — IMPACT ANALYSIS** for: $ARGUMENTS (during Superpowers `brainstorming`, before the design is approved)
 
 1. Apply the skill `.claude/skills/impact-analysis/SKILL.md`.
 2. Use Graphify / GitNexus / Superpower to determine the blast radius and dependent modules.

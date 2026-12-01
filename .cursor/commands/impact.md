@@ -1,7 +1,7 @@
-# /impact — Step 2: IMPACT ANALYSIS
+# /impact — Gate G2: IMPACT ANALYSIS
 
-Perform **Step 2 (IMPACT ANALYSIS)** according to the single source of truth `.agent/rules/00-ai-workflow.md`.
+During Superpowers `brainstorming`, before the design is approved (see `.agent/rules/00-ai-workflow.md`).
 
-- Main skill/persona: `.claude/skills/impact-analysis/SKILL.md`
-- Output / tools: `Graphify/GitNexus`
+- Main skill: `.claude/skills/impact-analysis/SKILL.md`
+- Tools: Graphify / GitNexus
 - Comply with the Definition of Done: `docs/DEFINITION-OF-DONE.md`.

@@ -1,7 +1,7 @@
-# /architecture — Step 3: ARCHITECTURE
+# /architecture — Gate G3: ARCHITECTURE (ADR / RFC)
 
-Perform **Step 3 (ARCHITECTURE)** according to the single source of truth `.agent/rules/00-ai-workflow.md`.
+Only when the Superpowers `brainstorming` design changes the architecture (see `.agent/rules/00-ai-workflow.md`).
 
-- Main skill/persona: `.agent/agents/architect.md`
-- Output / tools: `docs/adr/`
-- Comply with the Definition of Done: `docs/DEFINITION-OF-DONE.md`.
+- Persona: `.agent/agents/architect.md`
+- Output: `docs/adr/` + `.agent/memory/decision-log.md`
+- Next: `/spec` (G4).

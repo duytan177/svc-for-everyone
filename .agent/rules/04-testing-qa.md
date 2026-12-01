@@ -17,6 +17,18 @@ This document defines the process for automated testing, security scanning, and 
 
 ---
 
+## 📏 1b. MEASURING COVERAGE (gate G7 — attached to Superpowers `verification-before-completion`)
+
+Run the stack's coverage tool and report the **measured** percentage — never assume it passes:
+- Node/JS: `npm test -- --coverage` (Jest/Vitest)
+- PHP: `vendor/bin/phpunit --coverage-text`
+- Python: `pytest --cov --cov-report=term-missing`
+- Ruby: `rspec` with SimpleCov configured
+
+Coverage < 80%, tests red, or lint/typecheck failing ⇒ 🔴 BLOCKER: do not proceed to code review.
+
+---
+
 ## 🛡️ 2. SECURITY SCAN & STATIC ANALYSIS (STATIC ANALYSIS & SECURITY SCAN)
 
 Before considering a task `completed`, the AI Agent must run the static tools (these are external CLIs, not bundled with the base — verify they're actually installed with `bash .agent/scripts/verify-plugins.sh` before trusting a "0 findings" result):

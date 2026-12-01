@@ -1,7 +1,7 @@
-# /ai-review — Step 9: AI REVIEW
+# /ai-review — Gate G8: security + traceability review
 
-Perform **Step 9 (AI REVIEW)** according to the single source of truth `.agent/rules/00-ai-workflow.md`.
+Attach to Superpowers `requesting-code-review` (see `.agent/rules/00-ai-workflow.md`).
 
-- Main skill/persona: `.agent/agents/security-reviewer.md`
-- Output / tools: `Semgrep+CodeRabbit`
+- Persona: `.agent/agents/security-reviewer.md` (Semgrep, 0 High/Critical; an unrun scan is not a clean scan)
+- Also: CodeRabbit on the PR, `@SpecRef` traceability
 - Comply with the Definition of Done: `docs/DEFINITION-OF-DONE.md`.

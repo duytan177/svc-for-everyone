@@ -8,6 +8,6 @@ Run the **/analyze GATE** for: $ARGUMENTS following the skill `.claude/skills/an
 1. Read `docs/traceability-matrix.md` + the related REQ/SPEC/ADR/PLAN/TASK.
 2. Check: coverage (nothing missed), traceability (IDs are real), content contradictions, violations of `docs/CONSTITUTION.md`.
 3. Print a results table with 🔴 BLOCKER / 🟡 WARN levels + suggested fixes.
-4. **GATE**: if any 🔴 remain → STOP, do not proceed to `/implement`. Go back to `/spec` or `/breakdown` to fix.
+4. **GATE**: if any 🔴 remain → STOP, do not start Superpowers `executing-plans` / `subagent-driven-development`. Go back to `/spec` or `/breakdown` to fix.
 
-Run after `/breakdown`, before `/implement`.
+Gate G6: run after `/breakdown`, before Superpowers executes the plan.

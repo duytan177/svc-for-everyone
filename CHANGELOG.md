@@ -7,6 +7,18 @@ Follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic V
 
 ## [Unreleased]
 
+### Changed — Superpowers as the workflow base (ADR-001)
+- **Every task now follows the Superpowers loop** (brainstorming → worktrees → writing-plans → subagent-driven-development/executing-plans + TDD → verification → code review → finishing). `.agent/rules/00-ai-workflow.md` is rewritten from an 11-step process into a gate table (G0–G9) attached to Superpowers steps.
+- New `superpowers-gates` skill; SessionStart hook detects whether Superpowers is installed and warns if not; `.claude/settings.json` enables `superpowers@claude-plugins-official`.
+- Coverage-per-stack commands moved into rule 04 §1b (gate G7); gate commands (`/clarify`, `/impact`, `/architecture`, `/spec`, `/breakdown`, `/analyze`, `/ai-review`, `/knowledge-update`) re-labelled as gates.
+
+### Added — Codex support (ADR-002)
+- Codex is the fourth supported agent: reads `AGENTS.md` + `.agents/skills/` (gates invoked as `$skill`); `setup-mcp.sh` now generates `.codex/config.toml` (secrets forwarded via `env_vars`, never written); `self-test.sh` checks it stays in sync; Superpowers install steps for Codex documented.
+
+### Removed
+- Wrapper skills duplicating Superpowers: `discovery-brainstorm`, `plan-implementation`, `git-worktree-flow`, `tdd-workflow`, `code-review`, `skill-creator`.
+- Commands `/discovery`, `/plan`, `/implement`, `/validate` (Claude + Cursor) — replaced by Superpowers `brainstorming`, `writing-plans`, `executing-plans`, `verification-before-completion`.
+
 ### Added
 - **One MCP setup, keys in one place**: canonical `.agent/mcp/servers.json` + secrets in `.env`; `setup-mcp.sh` generates `.mcp.json` (Claude Code), `.cursor/mcp.json` (Cursor), `.agents/mcp_config.json` (Antigravity).
 - `workspace-setup.sh` — clone related repos into `workspace/`, auto-detect stack, and configure recommended MCP/skills per repo (writes `docs/specs/<name>/SETUP.md` + `.mcp.suggested.json`).

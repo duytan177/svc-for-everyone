@@ -34,9 +34,10 @@ pip3 install semgrep 2>/dev/null && echo "  ✓ semgrep" || echo "  ⚠️ Semgr
 # --- Install SUPERPOWERS (methodology engine) — each agent installs separately ---------------
 echo "🦸 [3/6] SUPERPOWERS (skill engine) — install MANUALLY per agent:"
 cat <<'EOS'
-  • Claude Code : /plugin marketplace add obra/superpowers  ->  /plugin install superpowers
-  • Cursor      : Marketplace plugin -> add the obra/superpowers repo
-  • Antigravity : register the github.com/obra/superpowers repo
+  • Claude Code : /plugin install superpowers@claude-plugins-official   (enabled in .claude/settings.json)
+  • Cursor      : /add-plugin superpowers
+  • Antigravity : agy plugin install https://github.com/obra/superpowers
+  • Codex CLI   : /plugins → search "superpowers" → Install Plugin
   (The plugin does NOT transfer between agents — it must be installed separately per harness.)
   Details: .agent/plugins/superpowers.md
 EOS

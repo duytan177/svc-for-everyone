@@ -13,7 +13,7 @@
 > REQ → SPEC → PLAN → TASK → PR (see `docs/traceability-matrix.md`)
 
 ## ✅ Definition of Done (see `docs/DEFINITION-OF-DONE.md`)
-- [ ] Steps 1-2: Discovery + Impact Analysis recorded (`docs/discovery/`)
+- [ ] G1-G2: Discovery + Impact Analysis recorded (`docs/discovery/`)
 - [ ] Step 8: Lint clean, Typecheck passes
 - [ ] Step 8: Unit tests pass (coverage ≥ 80%) + E2E passes (if UI)
 - [ ] Step 9: Semgrep has no remaining High/Critical

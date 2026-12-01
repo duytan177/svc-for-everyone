@@ -17,16 +17,16 @@
 - **Nature**: an AI Agent workflow base/overlay — NOT an app, NO `src/` at the root.
 - Document format: **Markdown** (rules, skills SKILL.md, docs, ADR/RFC).
 - Automation: **Bash** (`.agent/scripts/*.sh`) + Git hooks (`.githooks/`), running on Node ≥ 18 (npx for MCP).
-- Supported agents (exactly three): **Claude Code · Cursor · Antigravity**. Do not add config for other agents.
-- MCP: one source of truth `.agent/mcp/servers.json` + keys in `.env`; `setup-mcp.sh` generates `.mcp.json` (Claude), `.cursor/mcp.json` (Cursor), `.agents/mcp_config.json` (Antigravity).
+- Supported agents (exactly four): **Claude Code · Cursor · Antigravity · Codex** (Codex added by ADR-002). Do not add config for other agents.
+- MCP: one source of truth `.agent/mcp/servers.json` + keys in `.env`; `setup-mcp.sh` generates `.mcp.json` (Claude), `.cursor/mcp.json` (Cursor), `.agents/mcp_config.json` (Antigravity), `.codex/config.toml` (Codex).
 - **Do not use**: a build system/bundler at the root; do not add app source into the base; do not hardcode secrets in tracked files.
 
 ## 2. ARCHITECTURE CONSTRAINTS (non-negotiable)
 - **Single source of truth** for the workflow = `.agent/rules/00-ai-workflow.md`. Entry-points (`CLAUDE.md` / `AGENTS.md`) only **point to it**, do NOT copy its content.
 - Canonical skills live at `.claude/skills/<skill>/SKILL.md`; mirror into `.agents/` **only** via `sync-skills.sh` (never edit the mirror by hand).
 - The target project's source lives **only** in `workspace/<project-name>/` and is gitignored — the base does NOT track/edit their source.
-- Adding a new plugin/MCP or changing the 11-step workflow ⇒ requires an **ADR** in `docs/adr/`.
-- The commands for Claude (`.claude/`) and Cursor (`.cursor/`) must stay **semantically in sync**; Antigravity reads `AGENTS.md` + `.agents/skills/`.
+- Adding a new plugin/MCP or changing the workflow (Superpowers loop or the gate table) ⇒ requires an **ADR** in `docs/adr/`.
+- The commands for Claude (`.claude/`) and Cursor (`.cursor/`) must stay **semantically in sync**; Antigravity and Codex read `AGENTS.md` + `.agents/skills/`.
 
 ## 3. QUALITY & SECURITY (mandatory thresholds)
 - **Secrets**: every token/API key is read via `${ENV_VAR}` from `.env` (template in `.env.example`). Committing real values is forbidden.
@@ -36,13 +36,13 @@
 
 ## 4. BUSINESS / DOMAIN CONSTRAINTS
 - The base must run in both modes: **greenfield** (new project) and **brownfield** (`onboard-existing.sh` for old projects).
-- Don't hard-lock to one agent: stay compatible with Claude Code / Cursor / Antigravity.
-- Prefer **well-known off-the-shelf** tools (Superpowers, Graphify, GitNexus, Context7…) — the base does not rebuild features that already exist.
+- Don't hard-lock to one agent: stay compatible with Claude Code / Cursor / Antigravity / Codex.
+- Prefer **well-known off-the-shelf** tools (Superpowers, Graphify, GitNexus, Context7…) — the base does not rebuild features that already exist (no wrapper skills around Superpowers skills).
 
 ## 5. CONVENTIONS THAT MUST NOT BE BROKEN
 - Commit per `.claude/skills/semantic-commit/SKILL.md` (Conventional Commits + SemVer). Bump `VERSION` + `CHANGELOG.md` when base behavior changes.
 - Branch/PR per `.agent/rules/03-git-jira-workflow.md`.
-- Do not remove the Discovery / Impact Analysis / Self-Validation steps from the workflow.
+- Superpowers is the process (ADR-001); do not remove gates G1 Discovery / G2 Impact Analysis / G7 Self-Validation.
 
 ---
 

@@ -1,4 +1,4 @@
-# AGENT STANDARD — Multi-agent standardization (Claude / Cursor / Antigravity)
+# AGENT STANDARD — Multi-agent standardization (Claude / Cursor / Antigravity / Codex)
 
 > Standardize the entire base on the **Agent Skills open standard** (agentskills.io) — well-starred community sources:
 > [everything-claude-code](https://github.com/alphachoi/everything-claude-code) (~100K★), [anthropics/skills](https://github.com/anthropics/skills),
@@ -30,9 +30,10 @@ metadata: { author: vide-coder, version: "1.0" }   # optional
 | Claude Code | `.claude/skills/<name>/SKILL.md` | `CLAUDE.md` |
 | Antigravity | `.agents/skills/<name>/SKILL.md` (+ AGENTS.md) | `AGENTS.md` |
 | Cursor | `.cursor/rules` + AGENTS.md; commands `.cursor/commands/` | `AGENTS.md` |
+| Codex | `.agents/skills/<name>/SKILL.md` (invoke with `$<name>`) | `AGENTS.md` |
 
 **Canonical**: write skills in **`.claude/skills/`**. Run `bash .agent/scripts/sync-skills.sh`
-to mirror them into **`.agents/skills/`** (Antigravity). Do not duplicate by hand.
+to mirror them into **`.agents/skills/`** (Antigravity + Codex). Do not duplicate by hand.
 
 ## 3. RESOURCE LAYERS (open standard: progressive disclosure)
 1. **Metadata** (~100 tokens): `name` + `description` — loaded at startup for EVERY skill.
@@ -53,17 +54,15 @@ to mirror them into **`.agents/skills/`** (Antigravity). Do not duplicate by han
 
 Flat skills (formerly in `.agent/skills/core`) have all been moved to `.claude/skills/<name>/SKILL.md`:
 
-**✅ 16 SKILLS STANDARDIZED into `.claude/skills/*/SKILL.md`** (frontmatter valid 16/16, `.agents/skills/` synced):
+**✅ 11 VIDE-CODER SKILLS in `.claude/skills/*/SKILL.md`** (frontmatter valid 11/11, `.agents/skills/` synced). Process skills (brainstorming, planning, worktrees, TDD, review, writing-skills) come from **Superpowers** — see ADR-001:
 
-`ui-ux-promax` (FE, merges fe-ui-craft) · `discovery-brainstorm` · `clarify-requirements` · `impact-analysis` ·
-`architecture-decision` · `write-spec` · `plan-implementation` · `task-breakdown` · `analyze-consistency` ·
-`git-worktree-flow` · `code-traceability` · `tdd-workflow` · `code-review` · `knowledge-update` · `semantic-commit` ·
-`skill-creator`.
+`superpowers-gates` · `clarify-requirements` · `impact-analysis` · `architecture-decision` · `write-spec` ·
+`task-breakdown` · `analyze-consistency` · `code-traceability` · `knowledge-update` · `semantic-commit` · `ui-ux-promax`.
 
 > The SKILL.md files are **self-contained**; the flat `.agent/skills/core/` has been **DELETED**. References in rules/commands now all point to `.claude/skills/`.
 
 ## 6. WORKFLOW TO ADD A NEW SKILL (standard)
-1. Create `.claude/skills/<name>/SKILL.md` with valid frontmatter.
+1. Use Superpowers `writing-skills`; create `.claude/skills/<name>/SKILL.md` with valid frontmatter. Do not duplicate a Superpowers skill.
 2. `bash .agent/scripts/sync-skills.sh` (mirror into `.agents/skills/`).
 3. (If available) `skills-ref validate .claude/skills/<name>`.
 4. Add a thin command `.claude/commands/<name>.md` + `.cursor/commands/` if you want to invoke it manually.

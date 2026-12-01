@@ -1,5 +1,5 @@
 ---
-description: Vide-Coder — the standardized 11-step workflow for every task
+description: Vide-Coder — every task follows the Superpowers loop + Vide-Coder gates
 globs:
 alwaysApply: true
 ---
@@ -10,11 +10,13 @@ The single source of truth: [`.agent/rules/00-ai-workflow.md`](../../.agent/rule
 This file is only a pointer — always read the source rule before working.
 
 ## MANDATORY
-- Read & follow all 11 steps: Discovery → Impact → Architecture → Specification → Planning →
-  Task Breakdown → Implementation → Self Validation → AI Review → Human Review → Knowledge Update.
-- **Do not skip** Discovery, Impact Analysis, Self-Validation.
-- Each task = its own Git Worktree.
-- Branch `feature|fix|refactor|hotfix/PROJECT-XXX-desc`; commit Conventional Commits + Jira ID.
+- **Superpowers is the process.** Install it in Cursor first: `/add-plugin superpowers`. Missing ⇒ stop and ask the user to install it.
+- Every task: brainstorming → using-git-worktrees → writing-plans → executing-plans / subagent-driven-development (+ TDD)
+  → verification-before-completion → requesting-code-review → finishing-a-development-branch.
+- At each step apply the matching Vide-Coder gate (G1–G9) from `.agent/rules/00-ai-workflow.md`
+  (also summarized in `.claude/skills/superpowers-gates/SKILL.md`).
+- **Never skip** G1 Discovery, G2 Impact Analysis, G7 Self-Validation.
+- Branch `feature|fix|refactor|hotfix/PROJECT-XXX-desc`; commit Conventional Commits (+ Jira ID for project work).
 - Before considering it Done: see `docs/DEFINITION-OF-DONE.md`.
 
 ## Mandatory rule documents to read
@@ -23,8 +25,8 @@ This file is only a pointer — always read the source rule before working.
 - `.agent/rules/03-git-jira-workflow.md`
 - `.agent/rules/04-testing-qa.md`
 
-## Skills / Personas / Plugins
+## Gate commands / Personas / Plugins
+- Gate commands: `.cursor/commands/` (`/clarify`, `/impact`, `/architecture`, `/spec`, `/breakdown`, `/analyze`, `/ai-review`, `/commit`, `/knowledge-update`, `/fe`, `/ui`)
 - Skills (SKILL.md standard): `.claude/skills/` (Antigravity: `.agents/skills/`)
 - Personas: `.agent/agents/`
-- Plugins & token budgeting: `.agent/plugins/README.md`
-- MCP (Cursor): `.cursor/mcp.json`
+- Plugins & token budgeting: `.agent/plugins/README.md` · MCP (Cursor): `.cursor/mcp.json`

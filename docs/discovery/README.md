@@ -1,6 +1,6 @@
 # DISCOVERY DIRECTORY - RESEARCH & BRAINSTORMING (docs/discovery/)
 
-This directory holds the notes belonging to **Step 1: DISCOVERY** in the 11-step AI programming workflow:
+This directory holds the notes belonging to **Step 1: DISCOVERY** — gate G1, the output of Superpowers `brainstorming`:
 - Notes from feature-idea Brainstorming sessions.
 - Notes from Q&A resolving questions between the development Team, BA, and Client.
 - Results of technology, library, and technical-solution research (Research notes).
@@ -14,4 +14,4 @@ This directory holds the notes belonging to **Step 1: DISCOVERY** in the 11-step
 ---
 
 ## ⚡ GUIDE TO ACTIVATING THE DISCOVERY SKILL
-Use the Skill [`.claude/skills/discovery-brainstorm/SKILL.md`](.claude/skills/discovery-brainstorm/SKILL.md) so the AI Agent automatically helps ask clarifying questions, synthesize meeting input, and resolve ambiguous points before moving on to Step 2 (Impact Analysis) & Step 3 (Architecture).
+Superpowers `brainstorming` runs automatically for any new work; the gate skill [`superpowers-gates`](../../.claude/skills/superpowers-gates/SKILL.md) redirects its design doc here. Use [`clarify-requirements`](../../.claude/skills/clarify-requirements/SKILL.md) so the AI Agent helps ask clarifying questions, synthesize meeting input, and resolve ambiguous points before moving on to Step 2 (Impact Analysis) & Step 3 (Architecture).
