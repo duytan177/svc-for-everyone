@@ -34,6 +34,7 @@ finishing-a-development-branch, systematic-debugging, dispatching-parallel-agent
 | **Claude Code** | `/plugin install superpowers@claude-plugins-official` (already enabled in `.claude/settings.json`; alt: `/plugin marketplace add obra/superpowers-marketplace` → `/plugin install superpowers@superpowers-marketplace`) |
 | **Cursor** | `/add-plugin superpowers` in Agent chat |
 | **Antigravity** | `agy plugin install https://github.com/obra/superpowers` |
+| **Codex** | CLI: `/plugins` → search `superpowers` → *Install Plugin* · App: Plugins → Coding → Superpowers → `+` |
 
 After installation, the skills **self-activate** (session-start hook + contextual detection) — no command needed.
 

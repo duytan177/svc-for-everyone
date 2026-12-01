@@ -1,7 +1,7 @@
 # VIDE-CODER — AI AGENT WORKFLOW BASE (Overlay)
 
 **Vide-Coder is NOT an app.** It is a reusable **workflow base / overlay** you drop into **any repo** to force
-every supported AI Agent — **Claude Code · Cursor · Antigravity** — to follow **one unified workflow**:
+every supported AI Agent — **Claude Code · Cursor · Antigravity · Codex** — to follow **one unified workflow**:
 
 > **the [Superpowers](https://github.com/obra/superpowers) loop** (brainstorm → plan → TDD → review → finish) **+ Vide-Coder enterprise gates** (spec, ADR, Jira, traceability, security, knowledge)
 
@@ -16,7 +16,7 @@ the base **orchestrates**, it does **not** rebuild them. The target project's so
 # 0) One-shot bootstrap (hooks + plugins + skills + MCP wiring)
 bash .agent/scripts/init.sh
 
-# 1) Put your MCP keys in ONE place, then sync all three agents
+# 1) Put your MCP keys in ONE place, then sync all four agents
 cp .env.example .env      # fill GITHUB_/FIGMA_/TWENTYFIRST_/POSTGRES_ keys
 bash .agent/scripts/setup-mcp.sh
 
@@ -127,13 +127,14 @@ Single source of truth: [`.agent/rules/00-ai-workflow.md`](.agent/rules/00-ai-wo
 
 ---
 
-## 🤖 SUPPORTED AGENTS (exactly three)
+## 🤖 SUPPORTED AGENTS (exactly four)
 
 | Agent | Entry point | MCP config |
 | :--- | :--- | :--- |
 | Claude Code | `CLAUDE.md` + `.claude/commands/` | `.mcp.json` |
 | Cursor | `.cursor/rules/00-workflow.mdc` + `.cursor/commands/` | `.cursor/mcp.json` |
 | Antigravity | `AGENTS.md` (agents.md standard) + `.agents/skills/` | `.agents/mcp_config.json` |
+| Codex | `AGENTS.md` + `.agents/skills/` (skills via `$name`) | `.codex/config.toml` (trusted projects only) |
 
 The workflow is written **once** in `.agent/rules/`; each agent reads it through its pointer. Edit the rules → all agents update.
 
@@ -143,7 +144,7 @@ The workflow is written **once** in `.agent/rules/`; each agent reads it through
 
 - **Define servers once**: [`.agent/mcp/servers.json`](.agent/mcp/servers.json) (Playwright, GitHub, Context7, Filesystem, Postgres, Figma, shadcn/ui, Magic).
 - **Keys in one file**: `.env` (template `.env.example`, gitignored — never commit real values).
-- **Sync all agents**: `bash .agent/scripts/setup-mcp.sh` → writes `.mcp.json`, `.cursor/mcp.json`, `.agents/mcp_config.json`.
+- **Sync all agents**: `bash .agent/scripts/setup-mcp.sh` → writes `.mcp.json`, `.cursor/mcp.json`, `.agents/mcp_config.json`, `.codex/config.toml`.
 - Enable MCPs **per phase** to save tokens (see [`.agent/plugins/README.md`](.agent/plugins/README.md)).
 
 ## 🧰 Per-project tooling

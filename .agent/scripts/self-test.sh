@@ -49,15 +49,15 @@ for p in .agent/rules/00-ai-workflow.md CLAUDE.md AGENTS.md .env.example \
 done
 
 # 5) Only supported agents (no stray configs)
-sect "5. Supported agents = Claude · Cursor · Antigravity only"
+sect "5. Supported agents = Claude · Cursor · Antigravity · Codex only"
 for stray in .windsurf GEMINI.md .github/copilot-instructions.md; do
   [ -e "$stray" ] && bad "stray agent artifact: $stray" || ok "absent: $stray"
 done
-if git ls-files | grep -vE '^workspace/|^CHANGELOG.md$' | xargs grep -lE '\bCodex\b|\bWindsurf\b|\bCopilot\b|\bGemini\b' 2>/dev/null | grep -q .; then
+if git ls-files | grep -vE '^workspace/|^CHANGELOG.md$' | xargs grep -lE '\bWindsurf\b|\bCopilot\b|\bGemini\b' 2>/dev/null | grep -q .; then
   bad "removed-agent mentions still present (see grep)"
 else ok "no removed-agent mentions"; fi
 
-# 6) MCP canonical distributes to all three agents
+# 6) MCP canonical distributes to all four agents
 sect "6. MCP one-source distribution"
 if command -v node >/dev/null 2>&1; then
   canon_keys=$(node -e "console.log(Object.keys(JSON.parse(require('fs').readFileSync('.agent/mcp/servers.json','utf8')).mcpServers).sort().join(','))" 2>/dev/null)
@@ -67,6 +67,10 @@ if command -v node >/dev/null 2>&1; then
       [ "$k" = "$canon_keys" ] && ok "$f in sync with canonical" || bad "$f OUT OF SYNC — run setup-mcp.sh"
     else bad "missing generated config: $f (run setup-mcp.sh)"; fi
   done
+  if [ -f .codex/config.toml ]; then
+    k=$(grep -oE '^\[mcp_servers\.[A-Za-z0-9_-]+\]' .codex/config.toml | sed -E 's/^\[mcp_servers\.(.*)\]$/\1/' | sort | paste -sd, -)
+    [ "$k" = "$canon_keys" ] && ok ".codex/config.toml in sync with canonical" || bad ".codex/config.toml OUT OF SYNC — run setup-mcp.sh"
+  else bad "missing generated config: .codex/config.toml (run setup-mcp.sh)"; fi
 else bad "node not found — cannot check MCP"; fi
 
 # 7) Internal markdown links resolve (root-relative or true-relative)

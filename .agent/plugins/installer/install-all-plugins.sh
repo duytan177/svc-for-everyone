@@ -37,6 +37,7 @@ cat <<'EOS'
   • Claude Code : /plugin install superpowers@claude-plugins-official   (enabled in .claude/settings.json)
   • Cursor      : /add-plugin superpowers
   • Antigravity : agy plugin install https://github.com/obra/superpowers
+  • Codex CLI   : /plugins → search "superpowers" → Install Plugin
   (The plugin does NOT transfer between agents — it must be installed separately per harness.)
   Details: .agent/plugins/superpowers.md
 EOS

@@ -42,7 +42,7 @@ check_tool graphify  "optional — pip3 install graphifyy"
 check_tool gitnexus  "optional — npm install -g gitnexus"
 
 sect "Config files"
-for f in .semgrep.yml .coderabbit.yaml .agent/mcp/servers.json .mcp.json .cursor/mcp.json .agents/mcp_config.json; do
+for f in .semgrep.yml .coderabbit.yaml .agent/mcp/servers.json .mcp.json .cursor/mcp.json .agents/mcp_config.json .codex/config.toml; do
   [ -f "$f" ] && ok "$f" || miss "$f"
 done
 
@@ -79,5 +79,5 @@ fi
 
 sect "Next steps"
 echo "  Install missing CLIs / config templates: bash .agent/scripts/install-all-plugins.sh"
-echo "  Sync MCP servers to all 3 agents:         bash .agent/scripts/setup-mcp.sh"
+echo "  Sync MCP servers to all 4 agents:         bash .agent/scripts/setup-mcp.sh"
 echo "  Fill in secrets first:                    cp .env.example .env && edit .env"

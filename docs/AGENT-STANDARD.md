@@ -1,4 +1,4 @@
-# AGENT STANDARD — Multi-agent standardization (Claude / Cursor / Antigravity)
+# AGENT STANDARD — Multi-agent standardization (Claude / Cursor / Antigravity / Codex)
 
 > Standardize the entire base on the **Agent Skills open standard** (agentskills.io) — well-starred community sources:
 > [everything-claude-code](https://github.com/alphachoi/everything-claude-code) (~100K★), [anthropics/skills](https://github.com/anthropics/skills),
@@ -30,9 +30,10 @@ metadata: { author: vide-coder, version: "1.0" }   # optional
 | Claude Code | `.claude/skills/<name>/SKILL.md` | `CLAUDE.md` |
 | Antigravity | `.agents/skills/<name>/SKILL.md` (+ AGENTS.md) | `AGENTS.md` |
 | Cursor | `.cursor/rules` + AGENTS.md; commands `.cursor/commands/` | `AGENTS.md` |
+| Codex | `.agents/skills/<name>/SKILL.md` (invoke with `$<name>`) | `AGENTS.md` |
 
 **Canonical**: write skills in **`.claude/skills/`**. Run `bash .agent/scripts/sync-skills.sh`
-to mirror them into **`.agents/skills/`** (Antigravity). Do not duplicate by hand.
+to mirror them into **`.agents/skills/`** (Antigravity + Codex). Do not duplicate by hand.
 
 ## 3. RESOURCE LAYERS (open standard: progressive disclosure)
 1. **Metadata** (~100 tokens): `name` + `description` — loaded at startup for EVERY skill.

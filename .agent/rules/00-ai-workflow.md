@@ -1,6 +1,6 @@
 # STANDARDIZED PROGRAMMING WORKFLOW FOR AI AGENTS (00-ai-workflow.md)
 
-This document is the **SINGLE SOURCE OF TRUTH** for the workflow. All AI Agents (Claude Code, Cursor, Antigravity) **MUST comply 100%**.
+This document is the **SINGLE SOURCE OF TRUTH** for the workflow. All AI Agents (Claude Code, Cursor, Antigravity, Codex) **MUST comply 100%**.
 
 Vide-Coder is a **workflow overlay base** — it layers on top of any repo (new or existing) **without touching the target project's source**.
 Decision record: [`ADR-001`](../../docs/adr/2026-12-01-superpowers-as-workflow-base.md).
@@ -58,7 +58,7 @@ The `superpowers-gates` skill carries this table into the agent's context so the
 
 `architect` (G3), `planner` (G5), `e2e-runner` + `build-error-resolver` (G7), `security-reviewer` (G8).
 **Claude Code** dispatches them as real subagents (`.claude/agents/<name>.md`), typically from `subagent-driven-development`.
-**Cursor / Antigravity**: read `.agent/agents/<name>.md` and role-play the persona in-session.
+**Cursor / Antigravity / Codex**: read `.agent/agents/<name>.md` and role-play the persona in-session.
 
 ---
 
