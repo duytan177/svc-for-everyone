@@ -1,0 +1,31 @@
+# stack	role	candidate (UNPINNED — verify support for the exact X→XX pair, then pin in PROFILE.md)	official source
+node	inventory	npm outdated / npx npm-check-updates	https://github.com/raineorshine/npm-check-updates
+node	codemod	ng update (Angular, steps majors internally)	https://angular.dev/update-guide
+node	codemod	npx @next/codemod (Next.js)	https://nextjs.org/docs/app/guides/upgrading/codemods
+node	codemod	jscodeshift (custom transforms)	https://github.com/facebook/jscodeshift
+node	breaking-changes	Node.js release notes per major	https://nodejs.org/en/about/previous-releases
+python	inventory	vermin (minimum-version detection)	https://github.com/netromdk/vermin
+python	codemod	pyupgrade --py3XX-plus	https://github.com/asottile/pyupgrade
+python	codemod	ruff check --select UP --fix	https://docs.astral.sh/ruff/rules/#pyupgrade-up
+python	breaking-changes	What's New in Python (each version in range)	https://docs.python.org/3/whatsnew/
+go	codemod	go fix	https://pkg.go.dev/cmd/fix
+go	codemod	gopls modernize analyzer	https://pkg.go.dev/golang.org/x/tools/gopls/internal/analysis/modernize
+go	breaking-changes	Go release notes	https://go.dev/doc/devel/release
+java	codemod	OpenRewrite migrate recipes (e.g. UpgradeToJava21)	https://docs.openrewrite.org/recipes/java/migrate
+java	inventory	jdeps / jdeprscan	https://docs.oracle.com/en/java/javase/21/docs/specs/man/jdeprscan.html
+java	breaking-changes	JDK migration guide	https://docs.oracle.com/en/java/javase/21/migrate/
+php	codemod	Rector (LevelSetList / SetList per PHP version)	https://getrector.com/documentation
+php	inventory	PHPCompatibility (phpcs --runtime-set testVersion)	https://github.com/PHPCompatibility/PHPCompatibility
+php	breaking-changes	PHP migration appendices	https://www.php.net/manual/en/appendices.php
+rust	codemod	cargo fix --edition	https://doc.rust-lang.org/cargo/commands/cargo-fix.html
+rust	breaking-changes	Rust edition guide	https://doc.rust-lang.org/edition-guide/
+ruby	codemod	rubocop -a with TargetRubyVersion	https://docs.rubocop.org/rubocop/configuration.html
+ruby	inventory	next_rails (dual boot, deprecation tracking)	https://github.com/fastruby/next_rails
+ruby	breaking-changes	Ruby NEWS per version	https://www.ruby-lang.org/en/news/
+dotnet	codemod	.NET Upgrade Assistant	https://learn.microsoft.com/dotnet/core/porting/upgrade-assistant-overview
+dotnet	inventory	dotnet list package --outdated / --deprecated	https://learn.microsoft.com/dotnet/core/tools/dotnet-list-package
+dotnet	breaking-changes	.NET breaking changes	https://learn.microsoft.com/dotnet/core/compatibility/breaking-changes
+*	security	OSV-Scanner (vulnerable deps on XX lockfile)	https://google.github.io/osv-scanner/
+*	security	Semgrep (gate G8)	https://semgrep.dev/docs/
+*	docs	context7 MCP — version-specific library docs	https://github.com/upstash/context7
+*	parity	upgrade-compare.sh record/lock/compare (this base)	.agent/scripts/upgrade-compare.sh

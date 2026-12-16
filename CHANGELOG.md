@@ -7,6 +7,12 @@ Follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic V
 
 ## [Unreleased]
 
+### Added — Mode C: language/runtime upgrade X → XX (ADR-003, SPEC-003)
+- `workspace-setup.sh --upgrade <name> [--module <path>] [--to <XX>]` delegates to new `upgrade-setup.sh`: finds module candidates (vendored dirs pruned), asks (exit 3) when ambiguous, collects X clues (version files, manifests, Dockerfile, CI) and scaffolds `docs/specs/<name>/upgrades/<module-id>/PROFILE.md` — never overwritten on re-run; `SETUP.md` lists profiles.
+- `upgrade-compare.sh record|lock|compare` — language-agnostic behavior parity: locks a stable X baseline (run1 = run2), verifies the lock, compares XX per case, honors only human-approved exceptions; exit 0 parity / 1 regression / 2 invalid evidence; `report.md` holds hashes only.
+- Skill `upgrade-migration` (+ `references/tool-hints.tsv` candidate codemods per stack) and agent scenarios `docs/specs/upgrade-acceptance.md`; Mode C entry in rule 00, `superpowers-gates`, README, AGENTS.md.
+- `test-upgrade.sh` (setup + parity) wired into `self-test.sh`.
+
 ### Changed — Superpowers as the workflow base (ADR-001)
 - **Every task now follows the Superpowers loop** (brainstorming → worktrees → writing-plans → subagent-driven-development/executing-plans + TDD → verification → code review → finishing). `.agent/rules/00-ai-workflow.md` is rewritten from an 11-step process into a gate table (G0–G9) attached to Superpowers steps.
 - New `superpowers-gates` skill; SessionStart hook detects whether Superpowers is installed and warns if not; `.claude/settings.json` enables `superpowers@claude-plugins-official`.

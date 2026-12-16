@@ -68,7 +68,8 @@ Standardization details: [`docs/AGENT-STANDARD.md`](docs/AGENT-STANDARD.md).
 - **Antigravity** scans skills at **`.agents/skills/<name>/SKILL.md`**.
 - **Claude Code** reads **`.claude/skills/<name>/SKILL.md`** (canonical).
 - After adding/editing a canonical skill → run `bash .agent/scripts/sync-skills.sh` to sync.
-- Gate map: `superpowers-gates` · FE: `ui-ux-promax` (beautiful FE, anti-AI-slop, design-to-code).
+- Gate map: `superpowers-gates` · FE: `ui-ux-promax` (beautiful FE, anti-AI-slop, design-to-code) ·
+  version upgrade X → XX (Mode C): `upgrade-migration`.
 
 ## MCP / PLUGINS
 

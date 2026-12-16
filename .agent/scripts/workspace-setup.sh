@@ -7,6 +7,8 @@
 #   bash .agent/scripts/workspace-setup.sh <repo-url|local-path> [name] [branch]
 #   bash .agent/scripts/workspace-setup.sh --manifest workspace/projects.txt
 #   bash .agent/scripts/workspace-setup.sh --detect-only          # only re-scan existing workspace projects
+#   bash .agent/scripts/workspace-setup.sh --upgrade <name> [--module <path>] [--to <XX>]
+#                                          # Mode C: scaffold an upgrade profile for ONE module (X → XX)
 #
 # For each project it:
 #   1) Clones (or copies) the source into workspace/<name>/  (skips if it already exists)
@@ -14,6 +16,8 @@
 #   3) Recommends the relevant MCP servers + skills for that repo
 #   4) Writes docs/specs/<name>/SETUP.md (tracked) + workspace/<name>/.mcp.suggested.json
 #   5) Runs brownfield onboarding (index + baseline) when a manifest is detected
+#   6) --upgrade only: delegates to upgrade-setup.sh (docs/specs/<name>/upgrades/<module>/PROFILE.md,
+#      never overwritten on re-run; exit 3 = ask the team which module)
 #
 # It NEVER edits the target project's source. It NEVER commits anything.
 # ==============================================================================
@@ -171,6 +175,15 @@ write_setup_doc() {
     echo "## Recommended skills"
     for s in $SKILLS; do echo "- \`$s\`"; done
     echo ""
+    echo "## Mode C — language upgrade (X → XX)"
+    local profs; profs="$(cd "$docdir" 2>/dev/null && ls upgrades/*/PROFILE.md 2>/dev/null)"
+    if [ -n "$profs" ]; then
+      echo "Upgrade profiles (skill \`upgrade-migration\`, spec \`docs/specs/SPEC-003.md\`):"
+      for p in $profs; do echo "- [\`$p\`]($p)"; done
+    else
+      echo "- Not requested. To upgrade one module: \`bash .agent/scripts/workspace-setup.sh --upgrade $name --module <path> --to <XX>\`"
+    fi
+    echo ""
     echo "## Next steps"
     echo "1. Fill in \`docs/specs/$name/CONSTITUTION.md\` (copy from docs/CONSTITUTION.md) with this project's real constraints."
     echo "2. Brownfield: \`bash .agent/scripts/onboard-existing.sh workspace/$name\` to index + baseline."
@@ -227,7 +240,7 @@ echo "════════════════════════�
 echo " VIDE-CODER workspace-setup — base $(cat "$ROOT/VERSION" 2>/dev/null || echo '?')"
 echo "════════════════════════════════════════════════════"
 
-MANIFEST=""; DETECT_ONLY=0; ACTIVATE=""
+MANIFEST=""; DETECT_ONLY=0; ACTIVATE=""; UPGRADE=""; UP_MODULE=""; UP_TO=""
 declare -a INLINE=()
 
 # ----- parse args -----
@@ -237,7 +250,10 @@ while [ "$#" -gt 0 ]; do
     --manifest)    MANIFEST="${2:-}"; shift 2 ;;
     --detect-only) DETECT_ONLY=1; shift ;;
     --activate)    ACTIVATE="${2:-}"; shift 2 ;;
-    -h|--help)     sed -n '2,20p' "$0"; exit 0 ;;
+    --upgrade)     UPGRADE="${2:-}"; shift 2 ;;
+    --module)      UP_MODULE="${2:-}"; shift 2 ;;
+    --to)          UP_TO="${2:-}"; shift 2 ;;
+    -h|--help)     sed -n '2,25p' "$0"; exit 0 ;;
     *)             INLINE+=("$1"); shift ;;
   esac
 done
@@ -246,6 +262,18 @@ done
 if [ -n "$ACTIVATE" ]; then
   activate_project "$ACTIVATE"
   exit $?
+fi
+
+# ----- Mode C upgrade (short-circuit): profile for one module, then refresh SETUP.md -----
+if [ -n "$UPGRADE" ]; then
+  step "Mode C — upgrade profile for '$UPGRADE'"
+  up_args=("$UPGRADE")
+  [ -n "$UP_MODULE" ] && up_args+=(--module "$UP_MODULE")
+  [ -n "$UP_TO" ] && up_args+=(--to "$UP_TO")
+  bash "$ROOT/.agent/scripts/upgrade-setup.sh" "${up_args[@]}"
+  rc=$?
+  [ -d "$WS/$UPGRADE" ] && case "$UPGRADE" in */*|.*) ;; *) setup_one "$UPGRADE" ;; esac
+  exit "$rc"
 fi
 
 # ----- ensure hooks + skills mirror are set up once -----

@@ -88,6 +88,12 @@ done < <(git ls-files '*.md' | grep -vE '^workspace/') > /tmp/vc-deadlinks.$$ 2>
 deadlinks=$(wc -l < /tmp/vc-deadlinks.$$ | tr -d ' '); rm -f /tmp/vc-deadlinks.$$
 [ "$deadlinks" = 0 ] && ok "no dead internal links" || bad "$deadlinks dead internal link(s)"
 
+# 8) Mode C (upgrade X → XX) scripts behave as specified (SPEC-003)
+sect "8. Mode C upgrade scripts"
+if bash .agent/scripts/test-upgrade.sh >/tmp/vc-upgrade.$$ 2>&1; then ok "$(tail -1 /tmp/vc-upgrade.$$ | sed 's/^✅ //')"
+else bad "test-upgrade.sh failed — run: bash .agent/scripts/test-upgrade.sh"; fi
+rm -f /tmp/vc-upgrade.$$
+
 # ---- summary ----
 echo ""
 echo "════════════════════════════════════════════════════"
