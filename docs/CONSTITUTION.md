@@ -17,7 +17,7 @@
 - **Nature**: an AI Agent workflow base/overlay — NOT an app, NO `src/` at the root.
 - Document format: **Markdown** (rules, skills SKILL.md, docs, ADR/RFC).
 - Automation: **Bash** (`.agent/scripts/*.sh`) + Git hooks (`.githooks/`), running on Node ≥ 18 (npx for MCP).
-- Supported agents (exactly four): **Claude Code · Cursor · Antigravity · Codex** (Codex added by ADR-002). Do not add config for other agents.
+- Supported agents (exactly four): **Claude Code · Cursor · Antigravity · Codex**. Do not add config for other agents.
 - MCP: one source of truth `.agent/mcp/servers.json` + keys in `.env`; `setup-mcp.sh` generates `.mcp.json` (Claude), `.cursor/mcp.json` (Cursor), `.agents/mcp_config.json` (Antigravity), `.codex/config.toml` (Codex).
 - **Do not use**: a build system/bundler at the root; do not add app source into the base; do not hardcode secrets in tracked files.
 
@@ -42,7 +42,7 @@
 ## 5. CONVENTIONS THAT MUST NOT BE BROKEN
 - Commit per `.claude/skills/semantic-commit/SKILL.md` (Conventional Commits + SemVer). Bump `VERSION` + `CHANGELOG.md` when base behavior changes.
 - Branch/PR per `.agent/rules/03-git-jira-workflow.md`.
-- Superpowers is the process (ADR-001); do not remove gates G1 Discovery / G2 Impact Analysis / G7 Self-Validation.
+- Superpowers is the process; do not remove gates G1 Discovery / G2 Impact Analysis / G7 Self-Validation.
 
 ---
 

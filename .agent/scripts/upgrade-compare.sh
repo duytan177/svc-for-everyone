@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# VIDE-CODER — MODE C BEHAVIOR PARITY (X vs XX)           @SpecRef SPEC-003 AC3–AC5
+# VIDE-CODER — MODE C BEHAVIOR PARITY (X vs XX)           @ref upgrade-migration criteria AC3–AC5
 # Language-agnostic: the project's own harness writes ONE normalized output file per
 # case (file name = case id) into a directory; this script hashes, locks and compares.
 #

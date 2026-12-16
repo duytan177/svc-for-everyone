@@ -54,7 +54,7 @@ to mirror them into **`.agents/skills/`** (Antigravity + Codex). Do not duplicat
 
 Flat skills (formerly in `.agent/skills/core`) have all been moved to `.claude/skills/<name>/SKILL.md`:
 
-**✅ 11 VIDE-CODER SKILLS in `.claude/skills/*/SKILL.md`** (frontmatter valid 11/11, `.agents/skills/` synced). Process skills (brainstorming, planning, worktrees, TDD, review, writing-skills) come from **Superpowers** — see ADR-001:
+**✅ 11 VIDE-CODER SKILLS in `.claude/skills/*/SKILL.md`** (frontmatter valid 11/11, `.agents/skills/` synced). Process skills (brainstorming, planning, worktrees, TDD, review, writing-skills) come from **Superpowers**:
 
 `superpowers-gates` · `clarify-requirements` · `impact-analysis` · `architecture-decision` · `write-spec` ·
 `task-breakdown` · `analyze-consistency` · `code-traceability` · `knowledge-update` · `semantic-commit` · `ui-ux-promax`.

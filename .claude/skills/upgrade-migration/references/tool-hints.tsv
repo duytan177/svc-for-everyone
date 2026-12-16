@@ -1,7 +1,7 @@
-# stack	role	candidate (UNPINNED — verify support for the exact X→XX pair, then pin in PROFILE.md)	official source
+# stack|framework (key = detect_stack name or framework name from upgrade-setup.sh)	role	candidate (UNPINNED — verify support for the exact X→XX pair, then pin in PROFILE.md)	official source
 node	inventory	npm outdated / npx npm-check-updates	https://github.com/raineorshine/npm-check-updates
-node	codemod	ng update (Angular, steps majors internally)	https://angular.dev/update-guide
-node	codemod	npx @next/codemod (Next.js)	https://nextjs.org/docs/app/guides/upgrading/codemods
+angular	codemod	ng update (steps majors internally)	https://angular.dev/update-guide
+next	codemod	npx @next/codemod	https://nextjs.org/docs/app/guides/upgrading/codemods
 node	codemod	jscodeshift (custom transforms)	https://github.com/facebook/jscodeshift
 node	breaking-changes	Node.js release notes per major	https://nodejs.org/en/about/previous-releases
 python	inventory	vermin (minimum-version detection)	https://github.com/netromdk/vermin
@@ -25,6 +25,26 @@ ruby	breaking-changes	Ruby NEWS per version	https://www.ruby-lang.org/en/news/
 dotnet	codemod	.NET Upgrade Assistant	https://learn.microsoft.com/dotnet/core/porting/upgrade-assistant-overview
 dotnet	inventory	dotnet list package --outdated / --deprecated	https://learn.microsoft.com/dotnet/core/tools/dotnet-list-package
 dotnet	breaking-changes	.NET breaking changes	https://learn.microsoft.com/dotnet/core/compatibility/breaking-changes
+angular	breaking-changes	Angular update guide (from → to)	https://angular.dev/update-guide
+next	breaking-changes	Next.js upgrade guides per major	https://nextjs.org/docs/app/guides/upgrading
+react	codemod	react-codemod / types-react-codemod	https://github.com/reactjs/react-codemod
+react	breaking-changes	React upgrade guides (react.dev blog)	https://react.dev/blog
+vue	codemod	Vue 3 migration build (@vue/compat)	https://v3-migration.vuejs.org/migration-build.html
+nuxt	codemod	npx nuxi upgrade + Nuxt upgrade guide	https://nuxt.com/docs/getting-started/upgrade
+nestjs	breaking-changes	NestJS migration guide	https://docs.nestjs.com/migration-guide
+laravel	codemod	rector-laravel (LaravelSetList / LaravelLevelSetList per major)	https://github.com/driftingly/rector-laravel
+laravel	codemod	Laravel Shift (paid, one PR per major — code leaves the machine)	https://laravelshift.com
+laravel	breaking-changes	Laravel upgrade guide (each major; min PHP per release)	https://laravel.com/docs/master/upgrade
+symfony	codemod	rector-symfony (SymfonySetList per version)	https://github.com/rectorphp/rector-symfony
+symfony	breaking-changes	Symfony major upgrade + deprecation log	https://symfony.com/doc/current/setup/upgrade_major.html
+spring-boot	codemod	OpenRewrite UpgradeSpringBoot_3_x recipes (also javax → jakarta)	https://docs.openrewrite.org/recipes/java/spring/boot3
+spring-boot	breaking-changes	Spring Boot migration guides (wiki, per release)	https://github.com/spring-projects/spring-boot/wiki
+django	codemod	django-upgrade --target-version	https://github.com/adamchainz/django-upgrade
+django	breaking-changes	Django release notes + deprecation timeline	https://docs.djangoproject.com/en/stable/internals/deprecation/
+flask	breaking-changes	Flask changelog	https://flask.palletsprojects.com/en/stable/changes/
+fastapi	breaking-changes	FastAPI release notes	https://fastapi.tiangolo.com/release-notes/
+rails	codemod	bin/rails app:update (one minor at a time)	https://guides.rubyonrails.org/upgrading_ruby_on_rails.html
+rails	inventory	next_rails (dual boot, deprecation tracking)	https://github.com/fastruby/next_rails
 *	security	OSV-Scanner (vulnerable deps on XX lockfile)	https://google.github.io/osv-scanner/
 *	security	Semgrep (gate G8)	https://semgrep.dev/docs/
 *	docs	context7 MCP — version-specific library docs	https://github.com/upstash/context7

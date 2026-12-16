@@ -1,6 +1,6 @@
 # Hồ sơ nâng cấp theo dự án và module
 
-Không sao chép tay: chạy `bash .agent/scripts/workspace-setup.sh --upgrade <project> --module <path> --to <XX>` để tạo `docs/specs/<project>/upgrades/<module-id>/PROFILE.md` (mục 0 là gợi ý tự động, các mục dưới lấy từ mẫu này). Mỗi module một hồ sơ; mỗi lần đo một `<run-id>` riêng trong thư mục bằng chứng. Thực hiện theo `docs/specs/SPEC-003.md` trong bản mẫu gốc. Chỉ lưu tóm tắt đã khử dữ liệu nhạy cảm. Bằng chứng thô lưu riêng trong `.agent/cache/upgrades/<project>/<module-id>/<run-id>/` hoặc kho artifact có kiểm soát truy cập; so sánh bằng `.agent/scripts/upgrade-compare.sh`.
+Không sao chép tay: chạy `bash .agent/scripts/workspace-setup.sh --upgrade <project> --module <path> --to <XX>` để tạo `docs/specs/<project>/upgrades/<module-id>/PROFILE.md` (mục 0 là gợi ý tự động, các mục dưới lấy từ mẫu này). Mỗi module một hồ sơ; mỗi lần đo một `<run-id>` riêng trong thư mục bằng chứng. Thực hiện theo `.claude/skills/upgrade-migration/references/criteria.md`. Chỉ lưu tóm tắt đã khử dữ liệu nhạy cảm. Bằng chứng thô lưu riêng trong `.agent/cache/upgrades/<project>/<module-id>/<run-id>/` hoặc kho artifact có kiểm soát truy cập; so sánh bằng `.agent/scripts/upgrade-compare.sh`.
 
 ## 1 · Chọn mục tiêu
 
@@ -15,6 +15,15 @@ Không sao chép tay: chạy `bash .agent/scripts/workspace-setup.sh --upgrade <
 | Dependency | Bản cũ | Hỗ trợ XX và nguồn xác minh | Giữ, nâng, thay hoặc bỏ | Ca kiểm chứng |
 | --- | --- | --- | --- | --- |
 | | | | | |
+
+### Ngôn ngữ ↔ framework
+
+Mỗi thành phần một đích phát hành (`--to` cho ngôn ngữ/runtime, `--framework <tên>@<XX|keep>` cho từng framework). Framework giữ nguyên vẫn phải chạy được trên XX của ngôn ngữ; framework nâng phải hỗ trợ đúng XX đó. Ghi rõ thứ tự nâng và các bước major trung gian (chỉ chạy nội bộ, không phát hành), mỗi bước có một lần so parity với mốc X đã khóa.
+
+| Thành phần | X | XX hoặc giữ | Yêu cầu phiên bản của nhau và nguồn | Thứ tự / bước trung gian nội bộ | Kết quả parity từng bước |
+| --- | --- | --- | --- | --- | --- |
+| Ngôn ngữ / runtime | | | | | |
+| Framework | | | | | |
 
 ## 2 · Chọn cách thực thi
 

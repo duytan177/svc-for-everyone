@@ -7,18 +7,30 @@ Follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic V
 
 ## [Unreleased]
 
-### Added — Mode C: language/runtime upgrade X → XX (ADR-003, SPEC-003)
+### Added — Mode C: language/runtime upgrade X → XX
 - `workspace-setup.sh --upgrade <name> [--module <path>] [--to <XX>]` delegates to new `upgrade-setup.sh`: finds module candidates (vendored dirs pruned), asks (exit 3) when ambiguous, collects X clues (version files, manifests, Dockerfile, CI) and scaffolds `docs/specs/<name>/upgrades/<module-id>/PROFILE.md` — never overwritten on re-run; `SETUP.md` lists profiles.
 - `upgrade-compare.sh record|lock|compare` — language-agnostic behavior parity: locks a stable X baseline (run1 = run2), verifies the lock, compares XX per case, honors only human-approved exceptions; exit 0 parity / 1 regression / 2 invalid evidence; `report.md` holds hashes only.
-- Skill `upgrade-migration` (+ `references/tool-hints.tsv` candidate codemods per stack) and agent scenarios `docs/specs/upgrade-acceptance.md`; Mode C entry in rule 00, `superpowers-gates`, README, AGENTS.md.
+- Skill `upgrade-migration` (+ `references/tool-hints.tsv` candidate codemods per stack) and agent scenarios `references/acceptance.md`; Mode C entry in rule 00, `superpowers-gates`, README, AGENTS.md.
 - `test-upgrade.sh` (setup + parity) wired into `self-test.sh`.
 
-### Changed — Superpowers as the workflow base (ADR-001)
+### Added — Mode C: language + framework upgrades
+- `--framework <name>@<XX|keep>` (repeatable) next to `--to` (now explicitly the language/runtime target); malformed spec → exit 2.
+- Profile §0 records framework X clues (Laravel, Symfony, Angular, Next, Nuxt, NestJS, React, Vue, Django, Flask, FastAPI, Spring Boot, Rails); a detected framework with no decision is flagged 🟡 DECISION.
+- `tool-hints.tsv` keyed by framework too (rector-laravel, rector-symfony, OpenRewrite Spring Boot 3, django-upgrade, `rails app:update`, react-codemod, …); Angular/Next codemods no longer shown for every Node project.
+- Template §1 "Ngôn ngữ ↔ framework" (mutual support, order, internal intermediate majors with a parity checkpoint each); skill `upgrade-migration` §0b.
+
+### Removed
+- The base's own process artifacts (ADR-001…003, REQ-003 discovery, PLAN-003, UPGRADE-003/004 backlog, their traceability rows and decision-log entries). `docs/`, `plans/`, `tasks/` now hold only templates, so a new project starts with empty matrices and no ID collisions. Mode C rules moved from `docs/specs/SPEC-003.md` to `.claude/skills/upgrade-migration/references/criteria.md` (+ `acceptance.md`).
+
+### Fixed
+- A `workspace/<name>` without its own `.git` inherited the base repo: `workspace-setup.sh` marked it `customize`, `reference-snapshot.sh` wrote an empty snapshot with the base origin/commit, and `upgrade-setup.sh` recorded the base SHA as X. All three now require the project to be the top of its own repo.
+
+### Changed — Superpowers as the workflow base
 - **Every task now follows the Superpowers loop** (brainstorming → worktrees → writing-plans → subagent-driven-development/executing-plans + TDD → verification → code review → finishing). `.agent/rules/00-ai-workflow.md` is rewritten from an 11-step process into a gate table (G0–G9) attached to Superpowers steps.
 - New `superpowers-gates` skill; SessionStart hook detects whether Superpowers is installed and warns if not; `.claude/settings.json` enables `superpowers@claude-plugins-official`.
 - Coverage-per-stack commands moved into rule 04 §1b (gate G7); gate commands (`/clarify`, `/impact`, `/architecture`, `/spec`, `/breakdown`, `/analyze`, `/ai-review`, `/knowledge-update`) re-labelled as gates.
 
-### Added — Codex support (ADR-002)
+### Added — Codex support
 - Codex is the fourth supported agent: reads `AGENTS.md` + `.agents/skills/` (gates invoked as `$skill`); `setup-mcp.sh` now generates `.codex/config.toml` (secrets forwarded via `env_vars`, never written); `self-test.sh` checks it stays in sync; Superpowers install steps for Codex documented.
 
 ### Removed

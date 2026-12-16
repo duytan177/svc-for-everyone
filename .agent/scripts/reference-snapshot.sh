@@ -43,8 +43,12 @@ echo "════════════════════════�
 echo " VIDE-CODER reference-snapshot — $NAME @ $REF"
 echo "════════════════════════════════════════════════════"
 
-# ----- guard: customize only (git repo with history) -----
-if ! git -C "$SRC" rev-parse --verify "$REF" >/dev/null 2>&1; then
+# ----- guard: customize only (its OWN git repo with history, not the base repo above it) -----
+own_repo() {
+  local top; top="$(git -C "$1" rev-parse --show-toplevel 2>/dev/null)" || return 1
+  [ "$(cd "$1" && pwd -P)" = "$(cd "$top" && pwd -P)" ]
+}
+if ! own_repo "$SRC" || ! git -C "$SRC" rev-parse --verify "$REF" >/dev/null 2>&1; then
   warn "workspace/$NAME is not a git repo with history for ref '$REF'."
   warn "Reference snapshots are for CUSTOMIZE (existing-code) projects only. Nothing to do."
   exit 1

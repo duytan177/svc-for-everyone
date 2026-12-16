@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # TEST — Mode C (language upgrade X → XX) scripts. Runs in throw-away temp dirs;
-# never touches the real workspace/ or docs/.  @SpecRef SPEC-003 · PLAN-003 C1/C3
+# never touches the real workspace/ or docs/.  @ref upgrade-migration criteria
 #
 #   bash .agent/scripts/test-upgrade.sh            # all
 #   bash .agent/scripts/test-upgrade.sh setup      # C1 — module selection + profile scaffold
+#   bash .agent/scripts/test-upgrade.sh framework  # C1b — own-repo detection + language/framework pair
 #   bash .agent/scripts/test-upgrade.sh parity     # C3 — baseline lock + X/XX comparison
 # ==============================================================================
 set -u
@@ -30,7 +31,7 @@ make_base() {
   mkdir -p "$b/.agent/scripts" "$b/docs/specs" "$b/workspace" \
            "$b/.claude/skills/upgrade-migration/references"
   cp "$SRC_ROOT/.agent/scripts/workspace-setup.sh" "$b/.agent/scripts/"
-  for f in upgrade-setup.sh upgrade-compare.sh; do
+  for f in upgrade-setup.sh upgrade-compare.sh reference-snapshot.sh; do
     [ -f "$SRC_ROOT/.agent/scripts/$f" ] && cp "$SRC_ROOT/.agent/scripts/$f" "$b/.agent/scripts/"
   done
   cp "$SRC_ROOT/docs/specs/upgrade-profile-template.md" "$b/docs/specs/"
@@ -117,6 +118,62 @@ test_setup() {
 
   # unknown project
   expect_code 2 "$(ws "$B" --upgrade ghost --to 1)" "unknown project rejected"
+}
+
+# -------------------------------------------------------- repo + framework ---
+test_framework() {
+  sect "C1b · own-repo detection & language + framework upgrade"
+  local B; B="$(make_base)"; LOG="$B/.log"
+  # base WITH history: a project lacking its own .git must not inherit the base repo
+  git -C "$B" -c user.email=t@t -c user.name=t commit -q --allow-empty -m base
+  local BASE_SHA; BASE_SHA="$(git -C "$B" rev-parse --short HEAD)"
+
+  # PHP + Laravel, copied in (no .git) — laravel-mix makes it look like node too
+  mkdir -p "$B/workspace/lara"
+  echo '{"require":{"php":"^7.4","laravel/framework":"^8.75"}}' > "$B/workspace/lara/composer.json"
+  echo '{"devDependencies":{"laravel-mix":"^6.0"}}' > "$B/workspace/lara/package.json"
+  expect_code 0 "$(ws "$B" --upgrade lara --to 8.3 --framework laravel@11)" "--upgrade lara --to 8.3 --framework laravel@11"
+  local P="$B/docs/specs/lara/upgrades/root/PROFILE.md"
+  grep -q 'not a git repo' "$P" 2>/dev/null && ok "non-git project: SHA marked for manual entry" || bad "non-git project SHA not flagged"
+  grep -q "\`$BASE_SHA\`" "$P" 2>/dev/null && bad "profile recorded the BASE repo SHA" || ok "base repo SHA not inherited"
+  grep -q 'mode=new' "$LOG" && ok "non-git project is not treated as customize" || bad "non-git project treated as customize"
+  [ -e "$B/reference/lara" ] && bad "reference snapshot taken from the base repo" || ok "no snapshot for a project without its own repo"
+  expect_code 1 "$( (cd "$B" && bash .agent/scripts/reference-snapshot.sh lara) >"$LOG" 2>&1; echo $?)" "reference-snapshot refuses a project without its own repo"
+
+  grep -q 'laravel/framework.*8\.75' "$P" 2>/dev/null && ok "framework X clue recorded" || bad "framework X clue missing"
+  grep -qi 'language/runtime.*8\.3' "$P" 2>/dev/null && ok "--to labelled as language/runtime target" || bad "--to not labelled"
+  grep -q 'laravel.*→.*11' "$P" 2>/dev/null && ok "framework target recorded" || bad "framework target missing"
+  grep -qi 'rector-laravel' "$P" 2>/dev/null && ok "framework-specific tools hinted" || bad "no framework tool hints"
+  grep -q 'ng update\|@next/codemod' "$P" 2>/dev/null && bad "unrelated framework codemods hinted" || ok "no unrelated framework codemods"
+  grep -q 'Ngôn ngữ ↔ framework' "$P" 2>/dev/null \
+    && ok "profile has a language ↔ framework compatibility section" || bad "compatibility section missing"
+
+  # Spring Boot detected but no --framework → decision required, not silently kept
+  mkdir -p "$B/workspace/boot"
+  printf '<project><parent><artifactId>spring-boot-starter-parent</artifactId>\n<version>2.7.18</version></parent>\n<properties><java.version>11</java.version></properties></project>\n' \
+    > "$B/workspace/boot/pom.xml"
+  expect_code 0 "$(ws "$B" --upgrade boot --to 21)" "--upgrade boot --to 21 (framework not specified)"
+  local PB="$B/docs/specs/boot/upgrades/root/PROFILE.md"
+  grep -q 'spring-boot.*2\.7\.18' "$PB" 2>/dev/null && ok "Spring Boot X clue recorded" || bad "Spring Boot clue missing"
+  grep -q 'DECISION' "$PB" 2>/dev/null && ok "undecided framework flagged as DECISION" || bad "undecided framework not flagged"
+  grep -qi 'UpgradeSpringBoot' "$PB" 2>/dev/null && ok "Spring Boot tools hinted" || bad "Spring Boot tools missing"
+
+  # explicit keep
+  rm -rf "$B/docs/specs/boot/upgrades"
+  expect_code 0 "$(ws "$B" --upgrade boot --to 21 --framework spring-boot@keep)" "--framework spring-boot@keep"
+  grep -q 'DECISION' "$B/docs/specs/boot/upgrades/root/PROFILE.md" 2>/dev/null && bad "kept framework still flagged" || ok "kept framework not flagged"
+  grep -qi 'spring-boot.*keep' "$B/docs/specs/boot/upgrades/root/PROFILE.md" 2>/dev/null && ok "keep decision recorded" || bad "keep not recorded"
+
+  # malformed framework spec is rejected before anything is written
+  expect_code 2 "$(ws "$B" --upgrade boot --to 21 --framework 'spring boot')" "malformed --framework rejected"
+
+  # project with its own repo → its own SHA
+  mkdir -p "$B/workspace/own" && echo '{"name":"own"}' > "$B/workspace/own/package.json"
+  git -C "$B/workspace/own" init -q && git -C "$B/workspace/own" add -A \
+    && git -C "$B/workspace/own" -c user.email=t@t -c user.name=t commit -q -m init
+  expect_code 0 "$(ws "$B" --upgrade own --to 22)" "--upgrade own (own git repo)"
+  grep -q "\`$(git -C "$B/workspace/own" rev-parse --short HEAD)\`" "$B/docs/specs/own/upgrades/root/PROFILE.md" 2>/dev/null \
+    && ok "own repo SHA recorded" || bad "own repo SHA missing"
 }
 
 # ----------------------------------------------------------------- parity ----
@@ -213,9 +270,10 @@ test_parity() {
 }
 
 case "${1:-all}" in
-  setup)  test_setup ;;
-  parity) test_parity ;;
-  all)    test_setup; test_parity ;;
+  setup)     test_setup ;;
+  framework) test_framework ;;
+  parity)    test_parity ;;
+  all)       test_setup; test_framework; test_parity ;;
   *) echo "usage: $0 [setup|parity|all]"; exit 64 ;;
 esac
 

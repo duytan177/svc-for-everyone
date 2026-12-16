@@ -6,24 +6,40 @@ description: >
   convert with external codemods + AI fixes, then prove parity on XX. Use WHEN the user says "upgrade", "migrate
   version", "nâng version", "nâng cấp ngôn ngữ", "X → XX", or a docs/specs/<name>/upgrades/*/PROFILE.md exists.
 license: MIT
-metadata: { author: vide-coder, version: "1.0", spec: "docs/specs/SPEC-003.md", adr: "docs/adr/2026-12-16-mode-c.md" }
+metadata: { author: vide-coder, version: "1.1", criteria: "references/criteria.md" }
 ---
 
 # Upgrade Migration (Mode C)
 
 Mode C is **not a separate loop**: it runs inside the Superpowers loop and the normal gates (`superpowers-gates`).
 It adds one rule — **no application code changes until the X baseline is locked** — and one artifact per module:
-`docs/specs/<project>/upgrades/<module-id>/PROFILE.md`. Full criteria: `docs/specs/SPEC-003.md`.
+`docs/specs/<project>/upgrades/<module-id>/PROFILE.md`. Full criteria: `references/criteria.md`; agent scenarios: `references/acceptance.md`.
 
 ## 0 · Setup (once per module)
 
 ```bash
-bash .agent/scripts/workspace-setup.sh --upgrade <project> --module <path> --to <XX>
+bash .agent/scripts/workspace-setup.sh --upgrade <project> --module <path> --to <XX> [--framework <name>@<XX|keep>]...
+# e.g. --to 8.3 --framework laravel@11      ·  --to 21 --framework spring-boot@3.3
 ```
+- `--to` is the **language/runtime** target. Each framework gets its own `--framework` (`keep` = stays at X).
 - Exit **3** = several (or no) module candidates → **ask the team which one**; never pick yourself.
-- Profile §0 holds **hints** (manifests, version files, Dockerfile, CI, candidate tools from
-  `references/tool-hints.tsv`). Re-running never overwrites the profile — edit it, don't regenerate it.
-- XX missing ⇒ profile shows 🔴 BLOCKER ⇒ ask. Unknown stack ⇒ fill language/build/test commands manually.
+- Profile §0 holds **hints** (manifests, version files, Dockerfile, CI, detected framework versions, candidate
+  tools from `references/tool-hints.tsv` keyed by stack **and** framework). Re-running never overwrites the
+  profile — edit it, don't regenerate it.
+- XX missing ⇒ 🔴 BLOCKER ⇒ ask. Framework detected without `--framework` ⇒ 🟡 DECISION (keep or upgrade) ⇒ ask
+  before G2. Unknown stack ⇒ fill language/build/test commands manually.
+- A project copied into `workspace/` without its own `.git` has **no SHA** — record the source snapshot by hand;
+  never use the base repo's commit.
+
+## 0b · Language + framework together
+
+- Fill profile §1 "Ngôn ngữ ↔ framework": both directions of support (framework XX on language XX, and kept
+  framework on language XX) with official sources (framework upgrade guide, its minimum-language table).
+- Decide the order from those tables — usually: language to a version the **current** framework still supports →
+  framework one major at a time → language to final XX. Write it down; do not improvise mid-way.
+- Every intermediate major is internal only (never released) but gets a **parity checkpoint** against the same
+  locked X baseline: `record` into `target/run.tsv` → `compare` → keep `report.md` as `report-step-<n>.md`.
+  A checkpoint that is not 0 stops the next step.
 
 ## 1 · Steps → gates
 

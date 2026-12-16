@@ -77,7 +77,8 @@ bash .agent/scripts/onboard-existing.sh workspace/<name>
 
 ```bash
 # Project already in workspace/ via Mode B. Scaffold the profile for ONE module:
-bash .agent/scripts/workspace-setup.sh --upgrade <name> --module <path> --to <XX>
+bash .agent/scripts/workspace-setup.sh --upgrade <name> --module <path> --to <XX> [--framework <fw>@<XX|keep>]
+#   --to = language/runtime (e.g. 8.3) · --framework once per framework (e.g. laravel@11, spring-boot@keep)
 #   exit 3 → several modules found: ask which one, re-run with --module
 #   → docs/specs/<name>/upgrades/<module-id>/PROFILE.md   (X clues, candidate tools; never overwritten)
 
@@ -86,7 +87,7 @@ bash .agent/scripts/upgrade-compare.sh record|lock|compare <evidence-dir>   # 0 
 ```
 → Then describe the upgrade — skill `upgrade-migration` runs inside the normal loop: verify X/XX → breaking changes + deps →
 pin tools (Rector, OpenRewrite, pyupgrade, `ng update`, …) → **lock X baseline** → codemod + AI fixes → parity + G7/G8 → rollback rehearsal.
-Spec: [SPEC-003](docs/specs/SPEC-003.md) · decision: [ADR-003](docs/adr/2026-12-16-mode-c.md).
+Criteria: [`upgrade-migration/references/criteria.md`](.claude/skills/upgrade-migration/references/criteria.md).
 
 ---
 
@@ -121,7 +122,7 @@ Spec: [SPEC-003](docs/specs/SPEC-003.md) · decision: [ADR-003](docs/adr/2026-12
 
 ## 🔄 THE WORKFLOW (Superpowers loop + gates)
 
-Single source of truth: [`.agent/rules/00-ai-workflow.md`](.agent/rules/00-ai-workflow.md) · decision: [ADR-001](docs/adr/2026-12-01-superpowers-as-workflow-base.md).
+Single source of truth: [`.agent/rules/00-ai-workflow.md`](.agent/rules/00-ai-workflow.md).
 **Superpowers is the process** for every prompt; Vide-Coder attaches gates (skill `superpowers-gates`).
 
 | Superpowers step | Vide-Coder gate | Command | Output |
@@ -169,7 +170,7 @@ The workflow is written **once** in `.agent/rules/`; each agent reads it through
 | Clone + configure a repo | `workspace-setup.sh <repo-url> <name>` · `--manifest workspace/projects.txt` |
 | Code graph (all projects) | `graphify-setup.sh` · `graphify-rebuild.sh` · `graphify-sync.sh` |
 | Old-code snapshot (customize) | `reference-snapshot.sh <name> [ref] [--force]` |
-| Upgrade X → XX (Mode C) | `workspace-setup.sh --upgrade <name> --module <path> --to <XX>` · `upgrade-compare.sh` · tests: `test-upgrade.sh` |
+| Upgrade X → XX (Mode C) | `workspace-setup.sh --upgrade <name> --module <path> --to <XX> [--framework <fw>@<XX\|keep>]` · `upgrade-compare.sh` · tests: `test-upgrade.sh` |
 | Enable git hooks | `setup-hooks.sh` · Verify plugins: `verify-plugins.sh` · Self-test: `self-test.sh` |
 
 **External plugins** (install via `install-all-plugins.sh`): Graphify (`pip install graphifyy`), GitNexus (`npx gitnexus`),
