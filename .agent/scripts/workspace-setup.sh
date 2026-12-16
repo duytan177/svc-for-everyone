@@ -179,7 +179,7 @@ write_setup_doc() {
     echo "## Mode C — language upgrade (X → XX)"
     local profs; profs="$(cd "$docdir" 2>/dev/null && ls upgrades/*/PROFILE.md 2>/dev/null)"
     if [ -n "$profs" ]; then
-      echo "Upgrade profiles (skill \`upgrade-migration\`, spec \`docs/specs/SPEC-003.md\`):"
+      echo "Upgrade profiles (skill \`upgrade-migration\`, criteria \`.claude/skills/upgrade-migration/references/criteria.md\`):"
       for p in $profs; do echo "- [\`$p\`]($p)"; done
     else
       echo "- Not requested. To upgrade one module: \`bash .agent/scripts/workspace-setup.sh --upgrade $name --module <path> --to <XX>\`"

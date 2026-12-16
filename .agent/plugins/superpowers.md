@@ -13,7 +13,7 @@ finishing-a-development-branch, systematic-debugging, dispatching-parallel-agent
 
 ## 🧩 POSITION IN THE VIDE-CODER WORKFLOW
 
-**Superpowers IS the process** for every task (ADR-001). Vide-Coder only attaches gates G0–G9 to its steps — see
+**Superpowers IS the process** for every task. Vide-Coder only attaches gates G0–G9 to its steps — see
 [`.agent/rules/00-ai-workflow.md`](../rules/00-ai-workflow.md) and the `superpowers-gates` skill.
 
 | Superpowers Skill | Vide-Coder gates attached |

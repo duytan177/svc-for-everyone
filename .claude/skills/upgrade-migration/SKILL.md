@@ -6,14 +6,14 @@ description: >
   convert with external codemods + AI fixes, then prove parity on XX. Use WHEN the user says "upgrade", "migrate
   version", "nâng version", "nâng cấp ngôn ngữ", "X → XX", or a docs/specs/<name>/upgrades/*/PROFILE.md exists.
 license: MIT
-metadata: { author: vide-coder, version: "1.0", spec: "docs/specs/SPEC-003.md", adr: "docs/adr/2026-12-16-mode-c.md" }
+metadata: { author: vide-coder, version: "1.1", criteria: "references/criteria.md" }
 ---
 
 # Upgrade Migration (Mode C)
 
 Mode C is **not a separate loop**: it runs inside the Superpowers loop and the normal gates (`superpowers-gates`).
 It adds one rule — **no application code changes until the X baseline is locked** — and one artifact per module:
-`docs/specs/<project>/upgrades/<module-id>/PROFILE.md`. Full criteria: `docs/specs/SPEC-003.md`.
+`docs/specs/<project>/upgrades/<module-id>/PROFILE.md`. Full criteria: `references/criteria.md`; agent scenarios: `references/acceptance.md`.
 
 ## 0 · Setup (once per module)
 

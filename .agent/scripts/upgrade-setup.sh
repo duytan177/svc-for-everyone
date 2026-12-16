@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# VIDE-CODER — MODE C (language upgrade X → XX) SETUP          @SpecRef SPEC-003 AC1
+# VIDE-CODER — MODE C (language upgrade X → XX) SETUP          @ref upgrade-migration criteria AC1
 # Pick ONE module of a workspace project, collect X-version clues, and scaffold its
 # upgrade profile from docs/specs/upgrade-profile-template.md.
 #
@@ -260,7 +260,7 @@ TMP="$(mktemp "$OUTDIR/.PROFILE.XXXXXX")"
 {
   echo "# Upgrade profile — $NAME / $MODULE"
   echo ""
-  echo "> Scaffolded by \`upgrade-setup.sh\` on $(date +%Y-%m-%d). Follows [SPEC-003](../../../SPEC-003.md) and skill \`upgrade-migration\`."
+  echo "> Scaffolded by \`upgrade-setup.sh\` on $(date +%Y-%m-%d). Follows [Mode C criteria](../../../../../.claude/skills/upgrade-migration/references/criteria.md) and skill \`upgrade-migration\`."
   echo "> Section 0 contains **hints only** — verify each one, then fill sections 1–4. Re-running setup never overwrites this file."
   echo ""
   echo "## 0 · Auto-detected hints (verify before use)"

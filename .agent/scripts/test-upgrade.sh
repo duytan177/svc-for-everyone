@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # TEST — Mode C (language upgrade X → XX) scripts. Runs in throw-away temp dirs;
-# never touches the real workspace/ or docs/.  @SpecRef SPEC-003 · PLAN-003 C1/C3
+# never touches the real workspace/ or docs/.  @ref upgrade-migration criteria
 #
 #   bash .agent/scripts/test-upgrade.sh            # all
 #   bash .agent/scripts/test-upgrade.sh setup      # C1 — module selection + profile scaffold

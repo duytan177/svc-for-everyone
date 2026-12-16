@@ -1,6 +1,6 @@
 # Hồ sơ nâng cấp theo dự án và module
 
-Không sao chép tay: chạy `bash .agent/scripts/workspace-setup.sh --upgrade <project> --module <path> --to <XX>` để tạo `docs/specs/<project>/upgrades/<module-id>/PROFILE.md` (mục 0 là gợi ý tự động, các mục dưới lấy từ mẫu này). Mỗi module một hồ sơ; mỗi lần đo một `<run-id>` riêng trong thư mục bằng chứng. Thực hiện theo `docs/specs/SPEC-003.md` trong bản mẫu gốc. Chỉ lưu tóm tắt đã khử dữ liệu nhạy cảm. Bằng chứng thô lưu riêng trong `.agent/cache/upgrades/<project>/<module-id>/<run-id>/` hoặc kho artifact có kiểm soát truy cập; so sánh bằng `.agent/scripts/upgrade-compare.sh`.
+Không sao chép tay: chạy `bash .agent/scripts/workspace-setup.sh --upgrade <project> --module <path> --to <XX>` để tạo `docs/specs/<project>/upgrades/<module-id>/PROFILE.md` (mục 0 là gợi ý tự động, các mục dưới lấy từ mẫu này). Mỗi module một hồ sơ; mỗi lần đo một `<run-id>` riêng trong thư mục bằng chứng. Thực hiện theo `.claude/skills/upgrade-migration/references/criteria.md`. Chỉ lưu tóm tắt đã khử dữ liệu nhạy cảm. Bằng chứng thô lưu riêng trong `.agent/cache/upgrades/<project>/<module-id>/<run-id>/` hoặc kho artifact có kiểm soát truy cập; so sánh bằng `.agent/scripts/upgrade-compare.sh`.
 
 ## 1 · Chọn mục tiêu
 

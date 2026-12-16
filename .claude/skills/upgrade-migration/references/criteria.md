@@ -1,6 +1,6 @@
-# SPEC-003 — Khung nâng cấp X → XX cho AI agent
+# Mode C — Tiêu chí nâng cấp X → XX
 
-Bản đề xuất theo [ADR-003](../adr/2026-12-16-mode-c.md). Có thể dùng thủ công với [mẫu hồ sơ](upgrade-profile-template.md). Các bước tự động hóa nằm trong [PLAN-003](../../plans/2026-12-16-mode-c.md).
+Luật vận hành của skill `upgrade-migration`. Hồ sơ từng module sinh từ [mẫu hồ sơ](../../../../docs/specs/upgrade-profile-template.md) bằng `workspace-setup.sh --upgrade`; đo parity bằng `.agent/scripts/upgrade-compare.sh`.
 
 ## Quy trình cho một dự án
 

@@ -87,7 +87,7 @@ bash .agent/scripts/upgrade-compare.sh record|lock|compare <evidence-dir>   # 0 
 ```
 → Then describe the upgrade — skill `upgrade-migration` runs inside the normal loop: verify X/XX → breaking changes + deps →
 pin tools (Rector, OpenRewrite, pyupgrade, `ng update`, …) → **lock X baseline** → codemod + AI fixes → parity + G7/G8 → rollback rehearsal.
-Spec: [SPEC-003](docs/specs/SPEC-003.md) · decision: [ADR-003](docs/adr/2026-12-16-mode-c.md).
+Criteria: [`upgrade-migration/references/criteria.md`](.claude/skills/upgrade-migration/references/criteria.md).
 
 ---
 
@@ -122,7 +122,7 @@ Spec: [SPEC-003](docs/specs/SPEC-003.md) · decision: [ADR-003](docs/adr/2026-12
 
 ## 🔄 THE WORKFLOW (Superpowers loop + gates)
 
-Single source of truth: [`.agent/rules/00-ai-workflow.md`](.agent/rules/00-ai-workflow.md) · decision: [ADR-001](docs/adr/2026-12-01-superpowers-as-workflow-base.md).
+Single source of truth: [`.agent/rules/00-ai-workflow.md`](.agent/rules/00-ai-workflow.md).
 **Superpowers is the process** for every prompt; Vide-Coder attaches gates (skill `superpowers-gates`).
 
 | Superpowers step | Vide-Coder gate | Command | Output |
