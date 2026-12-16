@@ -16,6 +16,15 @@ Không sao chép tay: chạy `bash .agent/scripts/workspace-setup.sh --upgrade <
 | --- | --- | --- | --- | --- |
 | | | | | |
 
+### Ngôn ngữ ↔ framework
+
+Mỗi thành phần một đích phát hành (`--to` cho ngôn ngữ/runtime, `--framework <tên>@<XX|keep>` cho từng framework). Framework giữ nguyên vẫn phải chạy được trên XX của ngôn ngữ; framework nâng phải hỗ trợ đúng XX đó. Ghi rõ thứ tự nâng và các bước major trung gian (chỉ chạy nội bộ, không phát hành), mỗi bước có một lần so parity với mốc X đã khóa.
+
+| Thành phần | X | XX hoặc giữ | Yêu cầu phiên bản của nhau và nguồn | Thứ tự / bước trung gian nội bộ | Kết quả parity từng bước |
+| --- | --- | --- | --- | --- | --- |
+| Ngôn ngữ / runtime | | | | | |
+| Framework | | | | | |
+
 ## 2 · Chọn cách thực thi
 
 | Vai trò | Tool hoặc skill / URL / phiên bản ghim | Quyền, giới hạn, lý do chọn | Lệnh kiểm tra cài đặt và kết quả |

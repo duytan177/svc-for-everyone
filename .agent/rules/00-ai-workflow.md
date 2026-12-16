@@ -67,7 +67,7 @@ The `superpowers-gates` skill carries this table into the agent's context so the
 - **New project (greenfield)**: drop the BRD into `docs/client-requirements/` (+ Excel into `docs/basic-design/`), fill `docs/CONSTITUTION.md`, then just describe the work — `brainstorming` starts the loop.
 - **Existing project (brownfield)**: run G0 once (`onboard-existing.sh workspace/<name>`), then each change request / bug enters the loop at `brainstorming`.
 - **Language/runtime upgrade X → XX (Mode C)**: project onboarded as brownfield, then
-  `workspace-setup.sh --upgrade <name> --module <path> --to <XX>` and skill `upgrade-migration` ([SPEC-003](../../docs/specs/SPEC-003.md)).
+  `workspace-setup.sh --upgrade <name> --module <path> --to <XX> [--framework <fw>@<XX|keep>]` and skill `upgrade-migration` ([SPEC-003](../../docs/specs/SPEC-003.md)).
   Same loop and gates, plus one hard rule: **no application code changes before the X baseline is locked**
   (`upgrade-compare.sh lock`), and G7 additionally requires `upgrade-compare.sh compare` exit 0.
 - **Bugs**: Superpowers `systematic-debugging` runs inside the loop; G2 and G7 still apply.

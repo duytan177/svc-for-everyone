@@ -7,8 +7,9 @@
 #   bash .agent/scripts/workspace-setup.sh <repo-url|local-path> [name] [branch]
 #   bash .agent/scripts/workspace-setup.sh --manifest workspace/projects.txt
 #   bash .agent/scripts/workspace-setup.sh --detect-only          # only re-scan existing workspace projects
-#   bash .agent/scripts/workspace-setup.sh --upgrade <name> [--module <path>] [--to <XX>]
-#                                          # Mode C: scaffold an upgrade profile for ONE module (X → XX)
+#   bash .agent/scripts/workspace-setup.sh --upgrade <name> [--module <path>] [--to <XX>] [--framework <fw>@<XX|keep>]...
+#                                          # Mode C: scaffold an upgrade profile for ONE module (X → XX);
+#                                          # --to = language/runtime, --framework once per framework
 #
 # For each project it:
 #   1) Clones (or copies) the source into workspace/<name>/  (skips if it already exists)
@@ -209,8 +210,14 @@ activate_project() {
   info "activated MCP for '$name' into .mcp.json + .cursor/mcp.json (backup: .mcp.json.bak.$name)"
 }
 
-# a project is "customize" (brownfield) when it is a git repo with commit history
-is_customize() { git -C "$1" rev-parse --verify HEAD >/dev/null 2>&1; }
+# true only when <dir> is the top of its OWN git repo — a copied project without .git
+# must not inherit the base repo that contains workspace/
+own_repo() {
+  local top; top="$(git -C "$1" rev-parse --show-toplevel 2>/dev/null)" || return 1
+  [ "$(cd "$1" && pwd -P)" = "$(cd "$top" && pwd -P)" ]
+}
+# a project is "customize" (brownfield) when it is its own git repo with commit history
+is_customize() { own_repo "$1" && git -C "$1" rev-parse --verify HEAD >/dev/null 2>&1; }
 
 # ---- run full setup for one project dir already present ----------------------
 setup_one() {
@@ -241,7 +248,7 @@ echo " VIDE-CODER workspace-setup — base $(cat "$ROOT/VERSION" 2>/dev/null || 
 echo "════════════════════════════════════════════════════"
 
 MANIFEST=""; DETECT_ONLY=0; ACTIVATE=""; UPGRADE=""; UP_MODULE=""; UP_TO=""
-declare -a INLINE=()
+declare -a INLINE=() UP_FW=()
 
 # ----- parse args -----
 if [ "$#" -eq 0 ]; then DETECT_ONLY=1; fi
@@ -253,7 +260,8 @@ while [ "$#" -gt 0 ]; do
     --upgrade)     UPGRADE="${2:-}"; shift 2 ;;
     --module)      UP_MODULE="${2:-}"; shift 2 ;;
     --to)          UP_TO="${2:-}"; shift 2 ;;
-    -h|--help)     sed -n '2,25p' "$0"; exit 0 ;;
+    --framework)   UP_FW+=(--framework "${2:-}"); shift 2 ;;
+    -h|--help)     sed -n '2,26p' "$0"; exit 0 ;;
     *)             INLINE+=("$1"); shift ;;
   esac
 done
@@ -270,6 +278,7 @@ if [ -n "$UPGRADE" ]; then
   up_args=("$UPGRADE")
   [ -n "$UP_MODULE" ] && up_args+=(--module "$UP_MODULE")
   [ -n "$UP_TO" ] && up_args+=(--to "$UP_TO")
+  up_args+=(${UP_FW[@]+"${UP_FW[@]}"})
   bash "$ROOT/.agent/scripts/upgrade-setup.sh" "${up_args[@]}"
   rc=$?
   [ -d "$WS/$UPGRADE" ] && case "$UPGRADE" in */*|.*) ;; *) setup_one "$UPGRADE" ;; esac

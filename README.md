@@ -77,7 +77,8 @@ bash .agent/scripts/onboard-existing.sh workspace/<name>
 
 ```bash
 # Project already in workspace/ via Mode B. Scaffold the profile for ONE module:
-bash .agent/scripts/workspace-setup.sh --upgrade <name> --module <path> --to <XX>
+bash .agent/scripts/workspace-setup.sh --upgrade <name> --module <path> --to <XX> [--framework <fw>@<XX|keep>]
+#   --to = language/runtime (e.g. 8.3) · --framework once per framework (e.g. laravel@11, spring-boot@keep)
 #   exit 3 → several modules found: ask which one, re-run with --module
 #   → docs/specs/<name>/upgrades/<module-id>/PROFILE.md   (X clues, candidate tools; never overwritten)
 
@@ -169,7 +170,7 @@ The workflow is written **once** in `.agent/rules/`; each agent reads it through
 | Clone + configure a repo | `workspace-setup.sh <repo-url> <name>` · `--manifest workspace/projects.txt` |
 | Code graph (all projects) | `graphify-setup.sh` · `graphify-rebuild.sh` · `graphify-sync.sh` |
 | Old-code snapshot (customize) | `reference-snapshot.sh <name> [ref] [--force]` |
-| Upgrade X → XX (Mode C) | `workspace-setup.sh --upgrade <name> --module <path> --to <XX>` · `upgrade-compare.sh` · tests: `test-upgrade.sh` |
+| Upgrade X → XX (Mode C) | `workspace-setup.sh --upgrade <name> --module <path> --to <XX> [--framework <fw>@<XX\|keep>]` · `upgrade-compare.sh` · tests: `test-upgrade.sh` |
 | Enable git hooks | `setup-hooks.sh` · Verify plugins: `verify-plugins.sh` · Self-test: `self-test.sh` |
 
 **External plugins** (install via `install-all-plugins.sh`): Graphify (`pip install graphifyy`), GitNexus (`npx gitnexus`),

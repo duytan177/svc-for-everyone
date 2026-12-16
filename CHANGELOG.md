@@ -13,6 +13,15 @@ Follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic V
 - Skill `upgrade-migration` (+ `references/tool-hints.tsv` candidate codemods per stack) and agent scenarios `docs/specs/upgrade-acceptance.md`; Mode C entry in rule 00, `superpowers-gates`, README, AGENTS.md.
 - `test-upgrade.sh` (setup + parity) wired into `self-test.sh`.
 
+### Added — Mode C: language + framework upgrades (UPGRADE-004)
+- `--framework <name>@<XX|keep>` (repeatable) next to `--to` (now explicitly the language/runtime target); malformed spec → exit 2.
+- Profile §0 records framework X clues (Laravel, Symfony, Angular, Next, Nuxt, NestJS, React, Vue, Django, Flask, FastAPI, Spring Boot, Rails); a detected framework with no decision is flagged 🟡 DECISION.
+- `tool-hints.tsv` keyed by framework too (rector-laravel, rector-symfony, OpenRewrite Spring Boot 3, django-upgrade, `rails app:update`, react-codemod, …); Angular/Next codemods no longer shown for every Node project.
+- Template §1 "Ngôn ngữ ↔ framework" (mutual support, order, internal intermediate majors with a parity checkpoint each); skill `upgrade-migration` §0b.
+
+### Fixed
+- A `workspace/<name>` without its own `.git` inherited the base repo: `workspace-setup.sh` marked it `customize`, `reference-snapshot.sh` wrote an empty snapshot with the base origin/commit, and `upgrade-setup.sh` recorded the base SHA as X. All three now require the project to be the top of its own repo.
+
 ### Changed — Superpowers as the workflow base (ADR-001)
 - **Every task now follows the Superpowers loop** (brainstorming → worktrees → writing-plans → subagent-driven-development/executing-plans + TDD → verification → code review → finishing). `.agent/rules/00-ai-workflow.md` is rewritten from an 11-step process into a gate table (G0–G9) attached to Superpowers steps.
 - New `superpowers-gates` skill; SessionStart hook detects whether Superpowers is installed and warns if not; `.claude/settings.json` enables `superpowers@claude-plugins-official`.

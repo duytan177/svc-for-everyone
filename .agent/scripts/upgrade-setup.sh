@@ -5,8 +5,9 @@
 # upgrade profile from docs/specs/upgrade-profile-template.md.
 #
 # Usage (normally via workspace-setup.sh --upgrade):
-#   bash .agent/scripts/upgrade-setup.sh <project> [--module <path>] [--to <XX>]
+#   bash .agent/scripts/upgrade-setup.sh <project> [--module <path>] [--to <XX>] [--framework <name>@<XX|keep>]...
 #   bash .agent/scripts/upgrade-setup.sh <project> --list      # only list module candidates
+#   --to = target of the LANGUAGE/RUNTIME; each framework gets its own --framework (e.g. laravel@11, spring-boot@keep)
 #
 # Writes (only for the selected module, never overwritten on re-run):
 #   docs/specs/<project>/upgrades/<module-id>/PROFILE.md   (tracked, sanitized summary)
@@ -26,14 +27,18 @@ HINTS="$ROOT/.claude/skills/upgrade-migration/references/tool-hints.tsv"
 
 info() { printf '  %s\n' "$*"; }
 warn() { printf '  ⚠️ %s\n' "$*" >&2; }
-usage() { sed -n '6,10p' "$0" | sed 's/^# \{0,1\}//'; exit 64; }
+usage() { sed -n '6,11p' "$0" | sed 's/^# \{0,1\}//'; exit 64; }
 
 # ---------------------------------------------------------------- args -------
-NAME=""; MODULE=""; TARGET=""; LIST=0
+NAME=""; MODULE=""; TARGET=""; LIST=0; FW_REQ=""
 while [ "$#" -gt 0 ]; do
   case "$1" in
     --module) MODULE="${2:-}"; shift 2 ;;
     --to)     TARGET="${2:-}"; shift 2 ;;
+    --framework)
+      printf '%s' "${2:-}" | grep -Eq '^[a-z0-9][a-z0-9._-]*@[A-Za-z0-9.^~*_-]+$' \
+        || { warn "invalid --framework '${2:-}' — expected <name>@<XX|keep>, e.g. laravel@11"; exit 2; }
+      FW_REQ="$FW_REQ${FW_REQ:+$'\n'}${2}"; shift 2 ;;
     --list)   LIST=1; shift ;;
     -h|--help) usage ;;
     -*) warn "unknown option: $1"; usage ;;
@@ -174,14 +179,77 @@ REL=""; [ "$MODULE" = . ] || REL="$MODULE/"
 CLUES="$(collect_clues "$D" "$REL")"
 [ "$MODULE" = . ] || CLUES="$CLUES${CLUES:+$'\n'}$(collect_clues "$P" "")"
 CI="$(collect_ci)"
-SHA="$(git -C "$P" rev-parse --short HEAD 2>/dev/null || echo 'not a git repo — record the source snapshot manually')"
-DIRTY=""; git -C "$P" rev-parse HEAD >/dev/null 2>&1 && [ -n "$(git -C "$P" status --porcelain 2>/dev/null)" ] \
-  && DIRTY=" ⚠️ working tree is dirty — measure X from a clean SHA"
+# only the project's OWN repo counts — a copied project must not inherit the base repo's SHA
+own_repo() {
+  local top; top="$(git -C "$1" rev-parse --show-toplevel 2>/dev/null)" || return 1
+  [ "$(cd "$1" && pwd -P)" = "$(cd "$top" && pwd -P)" ]
+}
+SHA="not a git repo — record the source snapshot manually"; DIRTY=""
+if own_repo "$P" && git -C "$P" rev-parse --verify HEAD >/dev/null 2>&1; then
+  SHA="$(git -C "$P" rev-parse --short HEAD)"
+  [ -n "$(git -C "$P" status --porcelain 2>/dev/null)" ] && DIRTY=" ⚠️ working tree is dirty — measure X from a clean SHA"
+fi
+
+# ------------------------------------------------------ framework clues -----
+# One line per framework found: name<TAB>source<TAB>version clue. Names match tool-hints.tsv keys.
+json_dep() { tr -d '\n' < "$1" | grep -oE "\"$2\"[[:space:]]*:[[:space:]]*\"[^\"]*\"" | head -1; }
+fw_line() { [ -n "$3" ] && printf '%s\t%s\t%s\n' "$1" "$2" "$(printf '%s' "$3" | tr '\n' ' ' | sed 's/ *$//' | cut -c1-120)"; }
+fw_clues() {
+  local d="$1" rel="$2" f n
+  if [ -f "$d/composer.json" ]; then
+    fw_line laravel "${rel}composer.json" "$(json_dep "$d/composer.json" 'laravel/framework')"
+    fw_line symfony "${rel}composer.json" "$(json_dep "$d/composer.json" 'symfony/(framework-bundle|symfony)')"
+  fi
+  if [ -f "$d/package.json" ]; then
+    fw_line angular "${rel}package.json" "$(json_dep "$d/package.json" '@angular/core')"
+    fw_line next    "${rel}package.json" "$(json_dep "$d/package.json" 'next')"
+    fw_line nuxt    "${rel}package.json" "$(json_dep "$d/package.json" 'nuxt')"
+    fw_line nestjs  "${rel}package.json" "$(json_dep "$d/package.json" '@nestjs/core')"
+    fw_line react   "${rel}package.json" "$(json_dep "$d/package.json" 'react')"
+    fw_line vue     "${rel}package.json" "$(json_dep "$d/package.json" 'vue')"
+  fi
+  for f in requirements.txt pyproject.toml; do
+    [ -f "$d/$f" ] || continue
+    for n in django flask fastapi; do
+      fw_line "$n" "$rel$f" "$(grep -iE "^[[:space:]\"']*$n([^a-z0-9_-]|\$)" "$d/$f" | head -1)"
+    done
+  done
+  [ -f "$d/pom.xml" ] && fw_line spring-boot "${rel}pom.xml" \
+    "$(tr -d '\n' < "$d/pom.xml" | grep -oE 'spring-boot-starter-parent</artifactId>[[:space:]]*<version>[^<]*|<spring-boot\.version>[^<]*' | head -1)"
+  for f in build.gradle build.gradle.kts; do
+    [ -f "$d/$f" ] && fw_line spring-boot "$rel$f" "$(grep -E 'org\.springframework\.boot.*version' "$d/$f" | head -1)"
+  done
+  [ -f "$d/Gemfile" ] && fw_line rails "${rel}Gemfile" "$(grep -E "^[[:space:]]*gem[[:space:]]+['\"]rails['\"]" "$d/Gemfile" | head -1)"
+  return 0
+}
+
+FWD="$(fw_clues "$D" "$REL")"
+[ "$MODULE" = . ] || FWD="$FWD${FWD:+$'\n'}$(fw_clues "$P" "")"
+FWD="$(printf '%s\n' "$FWD" | grep . | sort -u)"
+FW_NAMES="$({ printf '%s\n' "$FWD" | cut -f1; printf '%s\n' "$FW_REQ" | sed 's/@.*//'; } | grep . | sort -u)"
+fw_target() { printf '%s\n' "$FW_REQ" | grep "^$1@" | tail -1 | sed 's/^[^@]*@//'; }
+
+framework_lines() {
+  local n t c
+  for n in $FW_NAMES; do
+    c="$(printf '%s\n' "$FWD" | awk -F'\t' -v n="$n" '$1==n { printf "%s`%s`: %s", (k++ ? "; " : ""), $2, $3 }')"
+    t="$(fw_target "$n")"
+    if [ -z "$t" ]; then
+      printf -- '  - `%s` — X: %s → **🟡 DECISION — keep at X or upgrade?** Ask the team before G2, then record it in §1.\n' "$n" "${c:-not detected}"
+    elif [ "$t" = keep ]; then
+      printf -- '  - `%s` — X: %s → **keep** (verify X supports the target language/runtime)\n' "$n" "${c:-not detected — verify}"
+    else
+      printf -- '  - `%s` — X: %s → XX: **%s**\n' "$n" "${c:-not detected — verify}" "$t"
+    fi
+  done
+}
 
 tool_hints() {
   [ -f "$HINTS" ] || { echo "  - (tool-hints.tsv missing — research tools manually)"; return; }
-  local s
-  for s in $STACK '*'; do
+  local s fws
+  # frameworks explicitly kept need no codemods
+  fws="$(for s in $FW_NAMES; do [ "$(fw_target "$s")" = keep ] || echo "$s"; done)"
+  for s in $STACK $fws '*'; do
     awk -F'\t' -v s="$s" '$1==s { printf "  - [%s] %s — %s\n", $2, $3, $4 }' "$HINTS"
   done
 }
@@ -205,9 +273,15 @@ TMP="$(mktemp "$OUTDIR/.PROFILE.XXXXXX")"
     echo "- Detected stack: **unknown — manual entry required** (language, runtime, compiler, build and test commands)"
   fi
   if [ -n "$TARGET" ]; then
-    echo "- Target XX requested: **$TARGET** (confirm the exact version string with the team)"
+    echo "- Target language/runtime XX (\`--to\`): **$TARGET** (confirm the exact version string with the team)"
   else
-    echo "- Target XX: **🔴 BLOCKER — not provided.** Ask the team for the exact target version before G2."
+    echo "- Target language/runtime XX: **🔴 BLOCKER — not provided.** Ask the team for the exact target version before G2."
+  fi
+  if [ -n "$FW_NAMES" ]; then
+    echo "- Frameworks (one release target each; fill the language ↔ framework table in §1):"
+    framework_lines
+  else
+    echo "- Frameworks: none detected — if the module uses one, add it to §1 and decide keep or upgrade"
   fi
   echo "- X clues from manifests / version files (may disagree — the runtime in CI/prod wins):"
   if [ -n "$CLUES$CI" ]; then printf '%s\n' "$CLUES" "$CI" | grep .; else echo "  - none found — determine X by running the real runtime/CI"; fi
@@ -219,7 +293,7 @@ TMP="$(mktemp "$OUTDIR/.PROFILE.XXXXXX")"
   sed -n '/^## 1 ·/,$p' "$TEMPLATE"
 } > "$TMP" && mv "$TMP" "$PROFILE" || { rm -f "$TMP"; warn "could not write profile"; exit 2; }
 
-info "wrote docs/specs/$NAME/upgrades/$MID/PROFILE.md (stack: ${STACK:-unknown}, XX: ${TARGET:-BLOCKER})"
+info "wrote docs/specs/$NAME/upgrades/$MID/PROFILE.md (stack: ${STACK:-unknown}, XX: ${TARGET:-BLOCKER}, frameworks: $(echo ${FW_NAMES:-none}))"
 info "raw evidence dir: .agent/cache/upgrades/$NAME/$MID/"
 info "next: skill 'upgrade-migration' — verify X, pin tools, lock the X baseline before any code change"
 exit 0
