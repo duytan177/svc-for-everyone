@@ -32,5 +32,9 @@ Full table: `.agent/rules/00-ai-workflow.md`.
 | `requesting-code-review` | **G8** persona `security-reviewer` + Semgrep: 0 High/Critical. An unrun scan is not a clean scan. |
 | `finishing-a-development-branch` | **G9** commit via `semantic-commit`; PR with `.github/pull_request_template.md`; after merge `knowledge-update`. |
 
+## Mode C (version upgrade X → XX)
+Task is an upgrade ⇒ also load skill `upgrade-migration`: profile in `docs/specs/<name>/upgrades/<module>/PROFILE.md`,
+X baseline locked before any code change, G7 also needs `upgrade-compare.sh compare` = 0, G8 also needs a rollback rehearsal.
+
 ## HARD-GATES
 G1 blockers open, G2 blast radius missing, G6 🔴, G7 red, G8 High/Critical ⇒ **STOP and report**, never continue silently.
